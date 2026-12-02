@@ -1,0 +1,140 @@
+.header {
+  background-color: #fff;
+  border-bottom: 1px solid #e5e1ed;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 62px;
+  padding-block: 6px;
+}
+
+.brand,
+.logo,
+.userActions {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 24px;
+}
+
+.logo,
+.userActions {
+  gap: 10px;
+}
+
+.logoIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background-color: #5938cc;
+  border-radius: 10px;
+  color: #fff;
+
+  &::before {
+    content: '';
+    width: 12px;
+    height: 9px;
+    border: 2px solid currentColor;
+    border-radius: 3px;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 13px;
+    width: 8px;
+    height: 2px;
+    border-radius: 1px;
+    background-color: currentColor;
+  }
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+}
+
+.divider {
+  width: 1px;
+  height: 20px;
+  flex-shrink: 0;
+  background-color: #e5e1ed;
+}
+
+.subtitle {
+  color: #625b73;
+  font-size: 13px;
+}
+
+.userIcon {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #eee9ff;
+  color: #5633c5;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    box-sizing: border-box;
+    border: 1.5px solid currentColor;
+  }
+
+  &::before {
+    top: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  &::after {
+    top: 17px;
+    width: 13px;
+    height: 7px;
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+  }
+}
+
+.userName {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .inner {
+    min-height: 52px;
+  }
+
+  .logoIcon {
+    width: 32px;
+    height: 32px;
+
+    &::after {
+      top: 13px;
+      left: 12px;
+    }
+  }
+
+  .divider,
+  .subtitle,
+  .userName {
+    display: none;
+  }
+}

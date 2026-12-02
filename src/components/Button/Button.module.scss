@@ -1,0 +1,52 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 13px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+
+  &:focus-visible {
+    outline: 2px solid #5633c5;
+    outline-offset: 3px;
+  }
+
+  &.primary {
+    background-color: #5938cc;
+    color: #fff;
+
+    &:hover {
+      background-color: #4c2db7;
+    }
+  }
+
+  &.secondary {
+    background-color: #fff;
+    color: #211c32;
+    border-color: #e5e1ed;
+
+    &:hover {
+      background-color: #f5f5fa;
+      border-color: #d3ccdf;
+    }
+  }
+
+  &.danger {
+    background-color: #faebf0;
+    color: #a3284b;
+
+    &:hover {
+      background-color: #f5dce5;
+    }
+  }
+}
