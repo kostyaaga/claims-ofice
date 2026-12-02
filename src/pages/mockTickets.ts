@@ -5,7 +5,7 @@ export const mockTickets: Ticket[] = [
     id: 108,
     title: 'Не открывается корпоративный VPN',
     category: 'Сеть',
-    status: 'in-progress',
+    status: 'new',
     priority: 'high',
     created: '2026-12-02T12:47:52.200Z',
   },

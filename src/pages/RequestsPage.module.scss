@@ -143,6 +143,16 @@
   overflow-wrap: anywhere;
 }
 
+a.ticketTitle {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: #5633c5;
+    text-decoration: underline;
+  }
+}
+
 .ticketMeta,
 .ticketDate {
   color: #625b73;
@@ -338,6 +348,8 @@
   .cardHeading {
     align-items: flex-start;
     justify-content: space-between;
+    color: inherit;
+    text-decoration: none;
   }
 
   .cardArrow {

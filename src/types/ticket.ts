@@ -9,3 +9,18 @@ export type Ticket = {
   priority: TicketPriority;
   created: string;
 };
+
+export type TicketComment = {
+  id: number;
+  author: string;
+  authorId: number;
+  text: string;
+  time: string;
+};
+
+export type TicketDetails = Ticket & {
+  assignee: string | null;
+  assigneeId: number | null;
+  description: string;
+  comments: TicketComment[];
+};

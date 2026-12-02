@@ -1,8 +1,9 @@
+import { Link } from 'react-router';
 import Button from '../components/Button/Button.tsx';
 import Header from '../components/Header/Header.tsx';
-import type { TicketPriority, TicketStatus } from '../types/ticket';
 import { mockTickets } from './mockTickets';
 import styles from './RequestsPage.module.scss';
+import { formatTicketDate, priorityLabels, statusLabels } from './ticketLabels';
 
 const statusFilters = [
   { id: 'all', label: 'Все', count: 9 },
@@ -10,24 +11,6 @@ const statusFilters = [
   { id: 'in-progress', label: 'В работе', count: 4 },
   { id: 'resolved', label: 'Решённые', count: 2 },
 ];
-
-const statusLabels: Record<TicketStatus, string> = {
-  new: 'Новая',
-  'in-progress': 'В работе',
-  resolved: 'Решена',
-};
-
-const priorityLabels: Record<TicketPriority, string> = {
-  high: 'Высокий',
-  medium: 'Средний',
-  low: 'Низкий',
-};
-
-const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
-  day: 'numeric',
-  month: 'short',
-  timeZone: 'UTC',
-});
 
 const previewTickets = mockTickets.slice(0, 6);
 
@@ -97,7 +80,9 @@ export default function RequestsPage() {
                 {previewTickets.map((ticket) => (
                   <tr key={ticket.id}>
                     <td>
-                      <div className={styles.ticketTitle}>{ticket.title}</div>
+                      <Link to={`/requests/${ticket.id}`} className={styles.ticketTitle}>
+                        {ticket.title}
+                      </Link>
                       <div className={styles.ticketMeta}>
                         #{ticket.id} · {ticket.category}
                       </div>
@@ -117,7 +102,7 @@ export default function RequestsPage() {
 
                     <td>
                       <time className={styles.ticketDate} dateTime={ticket.created}>
-                        {dateFormatter.format(new Date(ticket.created))}
+                        {formatTicketDate(ticket.created)}
                       </time>
                     </td>
                   </tr>
@@ -129,12 +114,12 @@ export default function RequestsPage() {
           <ul className={styles.mobileTickets} aria-label="Список заявок">
             {previewTickets.map((ticket) => (
               <li key={ticket.id} className={styles.ticketCard}>
-                <div className={styles.cardHeading}>
-                  <div className={styles.ticketTitle}>{ticket.title}</div>
+                <Link to={`/requests/${ticket.id}`} className={styles.cardHeading}>
+                  <span className={styles.ticketTitle}>{ticket.title}</span>
                   <span className={styles.cardArrow} aria-hidden="true">
                     ›
                   </span>
-                </div>
+                </Link>
 
                 <div className={styles.ticketMeta}>
                   #{ticket.id} · {ticket.category}
@@ -148,7 +133,7 @@ export default function RequestsPage() {
                     {priorityLabels[ticket.priority]}
                   </span>
                   <time className={styles.ticketDate} dateTime={ticket.created}>
-                    {dateFormatter.format(new Date(ticket.created))}
+                    {formatTicketDate(ticket.created)}
                   </time>
                 </div>
               </li>
