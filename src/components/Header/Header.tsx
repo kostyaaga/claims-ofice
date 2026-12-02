@@ -1,4 +1,7 @@
+import { Link } from 'react-router';
+
 import Button from '../Button/Button.tsx';
+
 import styles from './Header.module.scss';
 
 type HeaderProps = {
@@ -10,10 +13,10 @@ export default function Header({ userName }: HeaderProps) {
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.brand}>
-          <div className={styles.logo}>
+          <Link to="/requests" className={styles.logo}>
             <span className={styles.logoIcon} aria-hidden="true" />
             <span className={styles.title}>Бюро заявок</span>
-          </div>
+          </Link>
 
           <span className={styles.divider} aria-hidden="true" />
           <span className={styles.subtitle}>Внутренняя поддержка</span>

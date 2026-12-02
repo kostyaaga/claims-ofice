@@ -1,15 +1,10 @@
 import { Link } from 'react-router';
-
-import { useState } from 'react';
-
 import Button from '../components/Button/Button.tsx';
 import Header from '../components/Header/Header.tsx';
-
-import styles from './LoginPage.module.scss';
+import PasswordInput from '../components/PasswordInput/PasswordInput.tsx';
+import styles from './AuthPage.module.scss';
 
 export default function LoginPage() {
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-
   return (
     <>
       <Header />
@@ -34,53 +29,14 @@ export default function LoginPage() {
 
             <div className={styles.field}>
               <label htmlFor="login-password">Пароль</label>
-              <div className={styles.passwordControl}>
-                <input
-                  id="login-password"
-                  name="password"
-                  type={isPasswordVisible ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  required
-                />
-
-                <button
-                  type="button"
-                  className={styles.passwordToggle}
-                  aria-label="Показать пароль"
-                  onClick={() => setIsPasswordVisible(!isPasswordVisible)}
-                >
-                  <svg
-                    className={styles.eyeIcon}
-                    data-open={isPasswordVisible}
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <g className={styles.eyeOpen}>
-                      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
-                      <circle cx="12" cy="12" r="2.5" />
-                    </g>
-
-                    <g className={styles.eyeClosed}>
-                      <path d="M3 10c2 3 5.2 4.5 9 4.5s7-1.5 9-4.5" />
-                      <path d="m6 13-1.5 2M12 14.5V17m6-4 1.5 2" />
-                    </g>
-                  </svg>
-                </button>
-              </div>
+              <PasswordInput id="login-password" autoComplete="current-password" />
             </div>
 
             <Button type="submit">Войти</Button>
           </form>
 
           <p className={styles.footer}>
-            Нет аккаунта?
+            Нет аккаунта?{' '}
             <Link className={styles.link} to="/register">
               Зарегистрироваться
             </Link>

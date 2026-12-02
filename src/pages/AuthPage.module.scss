@@ -48,38 +48,6 @@
     line-height: 19px;
   }
 
-  .passwordControl {
-    position: relative;
-
-    input {
-      padding-inline-end: 46px;
-    }
-  }
-
-  .passwordToggle {
-    position: absolute;
-    inset-block: 1px;
-    inset-inline-end: 1px;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    padding: 0;
-    border: 0;
-    border-radius: 7px;
-    background: transparent;
-    color: #625b73;
-    cursor: pointer;
-
-    &:hover {
-      color: #5633c5;
-    }
-
-    &:focus-visible {
-      outline: 2px solid #5633c5;
-      outline-offset: -2px;
-    }
-  }
-
   input {
     box-sizing: border-box;
     width: 100%;
@@ -97,50 +65,19 @@
       opacity: 1;
     }
 
-    &:focus-visible {
-      outline: 2px solid #5633c5;
-      outline-offset: 1px;
+    &:focus {
       border-color: transparent;
+      outline: 2px solid #5633c5;
+      outline-offset: -1px;
     }
   }
 }
 
-.eyeOpen,
-.eyeClosed {
-  transform-box: view-box;
-  transform-origin: center;
-  transition:
-    transform 180ms ease-in-out,
-    opacity 140ms ease-in-out;
-}
-
-.eyeOpen {
-  opacity: 0;
-  transform: scaleY(0.25);
-}
-
-.eyeClosed {
-  opacity: 1;
-  transform: scaleY(1);
-}
-
-.eyeIcon[data-open='true'] {
-  .eyeOpen {
-    opacity: 1;
-    transform: scaleY(1);
-  }
-
-  .eyeClosed {
-    opacity: 0;
-    transform: scaleY(0.25);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .eyeOpen,
-  .eyeClosed {
-    transition: none;
-  }
+.hint {
+  margin: 0;
+  color: #625b73;
+  font-size: 13px;
+  line-height: 19px;
 }
 
 .footer {
