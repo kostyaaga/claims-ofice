@@ -1,16 +1,13 @@
-import Button from './components/Button/Button';
-import Header from './components/Header/Header.tsx';
+import { Routes, Route } from 'react-router';
+import LoginPage from './pages/LoginPage.tsx';
+import RequestsPage from './pages/RequestsPage.tsx';
 
 function App() {
   return (
-    <>
-      <Header userName="Анна Смирнова" />
-      <main className="container">
-        <h1>Заявки</h1>
-        <Button variant="danger">Удалить заявку</Button>
-        <Button type="submit">Войти</Button>
-      </main>
-    </>
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/requests" element={<RequestsPage />} />
+    </Routes>
   );
 }
 
