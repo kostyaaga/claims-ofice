@@ -1,5 +1,5 @@
-import type { TicketDetails } from '../types/ticket';
-import { mockTickets } from './mockTickets';
+import type { TicketDetails } from '../../types/ticket.ts';
+import { mockTickets } from './mockTickets.ts';
 
 type DetailsFields = Pick<TicketDetails, 'assignee' | 'assigneeId' | 'description' | 'comments'>;
 

@@ -1,12 +1,13 @@
+import type { SubmitEventHandler } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { login } from '../api/authApi.ts';
+import { login } from '../../api/authApi.ts';
 
-import Button from '../components/Button/Button.tsx';
-import Header from '../components/Header/Header.tsx';
-import PasswordInput from '../components/PasswordInput/PasswordInput.tsx';
+import Button from '../../components/Button/Button.tsx';
+import PasswordInput from '../../components/PasswordInput/PasswordInput.tsx';
 
 import styles from './AuthPage.module.scss';
-import type { LoginResponse } from '../types/auth.ts';
+import type { LoginResponse } from '../../types/auth.ts';
+import { useState } from 'react';
 
 type LoginPageProps = {
   onLogin: (result: LoginResponse) => void;
@@ -14,34 +15,33 @@ type LoginPageProps = {
 
 export default function LoginPage({ onLogin }: LoginPageProps) {
   const navigate = useNavigate();
+  const [error, setError] = useState<string | null>(null);
+
+  const handleLogin: SubmitEventHandler<HTMLFormElement> = async (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const email = formData.get('email');
+    const password = formData.get('password');
+    if (typeof email === 'string' && typeof password === 'string') {
+      setError(null);
+      try {
+        const result = await login({ email, password });
+        onLogin(result);
+        navigate('/requests', { replace: true });
+      } catch {
+        setError('Неправильная почта или пароль');
+      }
+    }
+  };
 
   return (
     <>
-      <Header />
-
       <main className={`container ${styles.page}`}>
         <div className={styles.card}>
           <h1 className={styles.title}>Вход</h1>
           <p className={styles.description}>Войдите, чтобы работать с заявками.</p>
 
-          <form
-            className={styles.form}
-            onSubmit={async (event) => {
-              event.preventDefault();
-              const formData = new FormData(event.currentTarget);
-              const email = formData.get('email');
-              const password = formData.get('password');
-              if (typeof email === 'string' && typeof password === 'string') {
-                try {
-                  const result = await login({ email, password });
-                  onLogin(result);
-                  navigate('/requests', { replace: true });
-                } catch {
-                  console.error('оишба');
-                }
-              }
-            }}
-          >
+          <form className={styles.form} onSubmit={handleLogin}>
             <div className={styles.field}>
               <label htmlFor="login-email">Электронная почта</label>
               <input
@@ -61,6 +61,11 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
 
             <Button type="submit">Войти</Button>
           </form>
+          {error && (
+            <p className={styles.error} role="alert">
+              {error}
+            </p>
+          )}
 
           <p className={styles.footer}>
             Нет аккаунта?{' '}

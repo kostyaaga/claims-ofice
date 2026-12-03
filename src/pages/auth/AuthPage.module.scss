@@ -103,6 +103,18 @@
   }
 }
 
+.error {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border: 1px solid #f0ccd8;
+  border-radius: 8px;
+  background-color: #faebf0;
+  color: #a3284b;
+  font-size: 13px;
+  line-height: 19px;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 640px) {
   .page {
     padding-top: 30px;

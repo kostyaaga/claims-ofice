@@ -1,14 +1,11 @@
 import { Link } from 'react-router';
-import Button from '../components/Button/Button.tsx';
-import Header from '../components/Header/Header.tsx';
-import PasswordInput from '../components/PasswordInput/PasswordInput.tsx';
+import Button from '../../components/Button/Button.tsx';
+import PasswordInput from '../../components/PasswordInput/PasswordInput.tsx';
 import styles from './AuthPage.module.scss';
 
 export default function RegisterPage() {
   return (
     <>
-      <Header />
-
       <main className={`container ${styles.page}`}>
         <div className={styles.card}>
           <h1 className={styles.title}>Регистрация</h1>

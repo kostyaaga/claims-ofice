@@ -6,9 +6,10 @@ import styles from './Header.module.scss';
 
 type HeaderProps = {
   userName?: string;
+  onLogout?: () => void;
 };
 
-export default function Header({ userName }: HeaderProps) {
+export default function Header({ userName, onLogout }: HeaderProps) {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
@@ -26,7 +27,9 @@ export default function Header({ userName }: HeaderProps) {
           <div className={styles.userActions}>
             <span className={styles.userIcon} aria-hidden="true" />
             <span className={styles.userName}>{userName}</span>
-            <Button variant="secondary">Выйти</Button>
+            <Button variant="secondary" onClick={onLogout}>
+              Выйти
+            </Button>
           </div>
         )}
       </div>

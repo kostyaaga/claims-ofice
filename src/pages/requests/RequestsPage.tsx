@@ -1,11 +1,10 @@
 import { Link } from 'react-router';
-import Button from '../components/Button/Button.tsx';
-import Header from '../components/Header/Header.tsx';
-import { mockTickets } from './mockTickets';
+import Button from '../../components/Button/Button.tsx';
+import { mockTickets } from './mockTickets.ts';
 import styles from './RequestsPage.module.scss';
-import { formatTicketDate, priorityLabels, statusLabels } from './ticketLabels';
+import { formatTicketDate, priorityLabels, statusLabels } from './ticketLabels.ts';
 import { useState } from 'react';
-import TicketModal from '../components/TicketModal/TicketModal.tsx';
+import TicketModal from '../../components/TicketModal/TicketModal.tsx';
 
 const statusFilters = [
   { id: 'all', label: 'Все', count: 9 },
@@ -21,8 +20,6 @@ export default function RequestsPage() {
 
   return (
     <>
-      <Header userName="Анна Смирнова" />
-
       <main className="container">
         <div className={styles.pageHeading}>
           <div>

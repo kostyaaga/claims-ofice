@@ -1,4 +1,4 @@
-import type { TicketPriority, TicketStatus } from '../types/ticket';
+import type { TicketPriority, TicketStatus } from '../../types/ticket.ts';
 
 export const statusLabels: Record<TicketStatus, string> = {
   new: 'Новая',

@@ -1,11 +1,15 @@
 import { Link, useParams } from 'react-router';
-import Button from '../components/Button/Button.tsx';
-import Header from '../components/Header/Header.tsx';
-import { mockTicketDetails } from './mockTicketDetails';
+import Button from '../../components/Button/Button.tsx';
+import { mockTicketDetails } from './mockTicketDetails.ts';
 import styles from './RequestDetailsPage.module.scss';
-import { formatCommentTime, formatTicketDate, priorityLabels, statusLabels } from './ticketLabels';
+import {
+  formatCommentTime,
+  formatTicketDate,
+  priorityLabels,
+  statusLabels,
+} from './ticketLabels.ts';
 import { useState } from 'react';
-import TicketModal from '../components/TicketModal/TicketModal.tsx';
+import TicketModal from '../../components/TicketModal/TicketModal.tsx';
 
 function getInitials(author: string) {
   return author
@@ -24,8 +28,6 @@ export default function RequestDetailsPage() {
 
   return (
     <>
-      <Header userName="Анна Смирнова" />
-
       <main className={`container ${styles.page}`}>
         <Link to="/requests" className={styles.backLink}>
           <span aria-hidden="true">←</span> К заявкам
