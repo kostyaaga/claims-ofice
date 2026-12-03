@@ -1,10 +1,20 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { login } from '../api/authApi.ts';
+
 import Button from '../components/Button/Button.tsx';
 import Header from '../components/Header/Header.tsx';
 import PasswordInput from '../components/PasswordInput/PasswordInput.tsx';
-import styles from './AuthPage.module.scss';
 
-export default function LoginPage() {
+import styles from './AuthPage.module.scss';
+import type { LoginResponse } from '../types/auth.ts';
+
+type LoginPageProps = {
+  onLogin: (result: LoginResponse) => void;
+};
+
+export default function LoginPage({ onLogin }: LoginPageProps) {
+  const navigate = useNavigate();
+
   return (
     <>
       <Header />
@@ -14,7 +24,24 @@ export default function LoginPage() {
           <h1 className={styles.title}>Вход</h1>
           <p className={styles.description}>Войдите, чтобы работать с заявками.</p>
 
-          <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
+          <form
+            className={styles.form}
+            onSubmit={async (event) => {
+              event.preventDefault();
+              const formData = new FormData(event.currentTarget);
+              const email = formData.get('email');
+              const password = formData.get('password');
+              if (typeof email === 'string' && typeof password === 'string') {
+                try {
+                  const result = await login({ email, password });
+                  onLogin(result);
+                  navigate('/requests', { replace: true });
+                } catch {
+                  console.error('оишба');
+                }
+              }
+            }}
+          >
             <div className={styles.field}>
               <label htmlFor="login-email">Электронная почта</label>
               <input
