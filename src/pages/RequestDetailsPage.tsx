@@ -4,6 +4,8 @@ import Header from '../components/Header/Header.tsx';
 import { mockTicketDetails } from './mockTicketDetails';
 import styles from './RequestDetailsPage.module.scss';
 import { formatCommentTime, formatTicketDate, priorityLabels, statusLabels } from './ticketLabels';
+import { useState } from 'react';
+import TicketModal from '../components/TicketModal/TicketModal.tsx';
 
 function getInitials(author: string) {
   return author
@@ -17,6 +19,8 @@ function getInitials(author: string) {
 export default function RequestDetailsPage() {
   const { id } = useParams();
   const ticket = mockTicketDetails.find((item) => String(item.id) === id);
+
+  const [modalMode, setModalMode] = useState<'edit' | 'delete' | null>(null);
 
   return (
     <>
@@ -36,8 +40,12 @@ export default function RequestDetailsPage() {
               </div>
 
               <div className={styles.actions}>
-                <Button variant="secondary">Редактировать</Button>
-                <Button variant="danger">Удалить</Button>
+                <Button variant="secondary" onClick={() => setModalMode('edit')}>
+                  Редактировать
+                </Button>
+                <Button variant="danger" onClick={() => setModalMode('delete')}>
+                  Удалить
+                </Button>
               </div>
             </div>
 
@@ -136,6 +144,9 @@ export default function RequestDetailsPage() {
           </div>
         )}
       </main>
+      {ticket && modalMode && (
+        <TicketModal mode={modalMode} ticket={ticket} onClose={() => setModalMode(null)} />
+      )}
     </>
   );
 }

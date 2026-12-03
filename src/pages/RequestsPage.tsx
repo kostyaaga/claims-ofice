@@ -4,6 +4,8 @@ import Header from '../components/Header/Header.tsx';
 import { mockTickets } from './mockTickets';
 import styles from './RequestsPage.module.scss';
 import { formatTicketDate, priorityLabels, statusLabels } from './ticketLabels';
+import { useState } from 'react';
+import TicketModal from '../components/TicketModal/TicketModal.tsx';
 
 const statusFilters = [
   { id: 'all', label: 'Все', count: 9 },
@@ -15,6 +17,8 @@ const statusFilters = [
 const previewTickets = mockTickets.slice(0, 6);
 
 export default function RequestsPage() {
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+
   return (
     <>
       <Header userName="Анна Смирнова" />
@@ -26,7 +30,7 @@ export default function RequestsPage() {
             <p className={styles.description}>Обращения сотрудников в службу поддержки</p>
           </div>
 
-          <Button>+ Новая заявка</Button>
+          <Button onClick={() => setIsCreateOpen(true)}>+ Новая заявка</Button>
         </div>
 
         <div className={styles.listPanel}>
@@ -162,6 +166,7 @@ export default function RequestsPage() {
           </nav>
         </div>
       </main>
+      {isCreateOpen && <TicketModal mode="create" onClose={() => setIsCreateOpen(false)} />}
     </>
   );
 }
