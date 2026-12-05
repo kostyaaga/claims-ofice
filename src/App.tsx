@@ -87,7 +87,7 @@ function App() {
           </Route>
           <Route element={session ? <Navigate to="/requests" replace /> : <Outlet />}>
             <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />
-            <Route path="/register" element={<RegisterPage />}></Route>
+            <Route path="/register" element={<RegisterPage onLogin={handleLogin} />}></Route>
           </Route>
           <Route path="/" element={<Navigate to={session ? '/requests' : '/login'} replace />} />
           <Route path="*" element={<NotFoundPage />} />

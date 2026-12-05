@@ -1,9 +1,45 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { type SubmitEventHandler, useState } from 'react';
+
+import type { LoginResponse } from '../../types/auth.ts';
+import { register } from '../../api/authApi.ts';
+
 import Button from '../../components/Button/Button.tsx';
 import PasswordInput from '../../components/PasswordInput/PasswordInput.tsx';
+
 import styles from './AuthPage.module.scss';
 
-export default function RegisterPage() {
+type RegisterPageProps = {
+  onLogin: (result: LoginResponse) => void;
+};
+
+export default function RegisterPage({ onLogin }: RegisterPageProps) {
+  const navigate = useNavigate();
+
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleRegister: SubmitEventHandler<HTMLFormElement> = async (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = formData.get('name');
+    const email = formData.get('email');
+    const password = formData.get('password');
+    if (typeof name === 'string' && typeof email === 'string' && typeof password === 'string') {
+      setError(null);
+      setIsSubmitting(true);
+      try {
+        const result = await register({ name, email, password });
+        onLogin(result);
+        navigate('/requests', { replace: true });
+      } catch (error) {
+        setError(error instanceof Error ? error.message : 'Не удалось зарегистрироваться.');
+      } finally {
+        setIsSubmitting(false);
+      }
+    }
+  };
+
   return (
     <>
       <main className={`container ${styles.page}`}>
@@ -11,7 +47,7 @@ export default function RegisterPage() {
           <h1 className={styles.title}>Регистрация</h1>
           <p className={styles.description}>Создайте аккаунт для работы с заявками.</p>
 
-          <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
+          <form className={styles.form} onSubmit={handleRegister}>
             <div className={styles.field}>
               <label htmlFor="register-name">Имя</label>
               <input
@@ -50,7 +86,15 @@ export default function RegisterPage() {
               </p>
             </div>
 
-            <Button type="submit">Создать аккаунт</Button>
+            {error && (
+              <p className={styles.error} role="alert">
+                {error}
+              </p>
+            )}
+
+            <Button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Создаём аккаунт…' : 'Создать аккаунт'}
+            </Button>
           </form>
 
           <p className={styles.footer}>

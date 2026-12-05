@@ -3,6 +3,10 @@ export type LoginCredentials = {
   password: string;
 };
 
+export type RegisterCredentials = {
+  name: string;
+} & LoginCredentials;
+
 export type User = {
   id: number;
   name: string;

@@ -1,13 +1,14 @@
 import type { SubmitEventHandler } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+
 import { login } from '../../api/authApi.ts';
+import type { LoginResponse } from '../../types/auth.ts';
 
 import Button from '../../components/Button/Button.tsx';
 import PasswordInput from '../../components/PasswordInput/PasswordInput.tsx';
 
 import styles from './AuthPage.module.scss';
-import type { LoginResponse } from '../../types/auth.ts';
-import { useState } from 'react';
 
 type LoginPageProps = {
   onLogin: (result: LoginResponse) => void;
