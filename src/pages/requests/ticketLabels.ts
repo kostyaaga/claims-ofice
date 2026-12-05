@@ -2,14 +2,14 @@ import type { TicketPriority, TicketStatus } from '../../types/ticket.ts';
 
 export const statusLabels: Record<TicketStatus, string> = {
   new: 'Новая',
-  'in-progress': 'В работе',
-  resolved: 'Решена',
+  progress: 'В работе',
+  done: 'Решена',
 };
 
 export const priorityLabels: Record<TicketPriority, string> = {
-  high: 'Высокий',
-  medium: 'Средний',
   low: 'Низкий',
+  normal: 'Средний',
+  high: 'Высокий',
 };
 
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', {

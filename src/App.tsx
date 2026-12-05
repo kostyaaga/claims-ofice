@@ -82,7 +82,10 @@ function App() {
       ) : (
         <Routes>
           <Route element={session ? <Outlet /> : <Navigate to="/login" replace />}>
-            <Route path="/requests" element={<RequestsPage />} />
+            <Route
+              path="/requests"
+              element={session ? <RequestsPage token={session.access_token} /> : null}
+            />
             <Route path="/requests/:id" element={<RequestDetailsPage />} />
           </Route>
           <Route element={session ? <Navigate to="/requests" replace /> : <Outlet />}>

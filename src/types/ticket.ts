@@ -1,5 +1,5 @@
-export type TicketStatus = 'new' | 'in-progress' | 'resolved';
-export type TicketPriority = 'high' | 'medium' | 'low';
+export type TicketStatus = 'new' | 'progress' | 'done';
+export type TicketPriority = 'low' | 'normal' | 'high';
 
 export type Ticket = {
   id: number;
@@ -7,7 +7,19 @@ export type Ticket = {
   category: string;
   status: TicketStatus;
   priority: TicketPriority;
+  assignee: string;
+  assigneeId: number | null;
   created: string;
+};
+
+export type TicketsResponse = {
+  items: Ticket[];
+  total: number;
+  totalAll: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+  statusCounts: Record<TicketStatus | 'all', number>;
 };
 
 export type TicketComment = {
