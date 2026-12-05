@@ -1,18 +1,67 @@
 import { Routes, Route, useNavigate, Outlet, Navigate } from 'react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+import type { AuthSession, LoginResponse } from './types/auth.ts';
+
 import RequestsPage from './pages/requests/RequestsPage.tsx';
 import RequestDetailsPage from './pages/requests/RequestDetailsPage.tsx';
-import type { LoginResponse } from './types/auth.ts';
 import Header from './components/Header/Header.tsx';
 import LoginPage from './pages/auth/LoginPage.tsx';
 import RegisterPage from './pages/auth/RegisterPage.tsx';
 import NotFoundPage from './pages/not-found/NotFoundPage.tsx';
+import { getCurrentUser } from './api/authApi.ts';
+import Loader from './components/Loader/Loader.tsx';
 
 function App() {
-  const [session, setSession] = useState<LoginResponse | null>(null);
+  const [session, setSession] = useState<AuthSession | null>(null);
   const navigate = useNavigate();
+  const [isRestoringSession, setIsRestoringSession] = useState(true);
+  const [restoreError, setRestoreError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function restoreSession() {
+      try {
+        const token = sessionStorage.getItem('accessToken');
+
+        if (!token) return;
+
+        const user = await getCurrentUser(token);
+
+        if (cancelled) return;
+
+        if (user === null) {
+          sessionStorage.removeItem('accessToken');
+          return;
+        }
+
+        setSession({ access_token: token, user });
+      } catch {
+        if (!cancelled) {
+          setRestoreError('Не удалось проверить сессию. Попробуйте обновить страницу.');
+        }
+      } finally {
+        if (!cancelled) {
+          setIsRestoringSession(false);
+        }
+      }
+    }
+
+    void restoreSession();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  function handleLogin(result: LoginResponse) {
+    sessionStorage.setItem('accessToken', result.access_token);
+    setSession(result);
+  }
 
   function handleLogout() {
+    sessionStorage.removeItem('accessToken');
     setSession(null);
     navigate('/login', { replace: true });
   }
@@ -20,18 +69,30 @@ function App() {
   return (
     <>
       <Header userName={session?.user.name} onLogout={handleLogout} />
-      <Routes>
-        <Route element={session ? <Outlet /> : <Navigate to="/login" replace />}>
-          <Route path="/requests" element={<RequestsPage />} />
-          <Route path="/requests/:id" element={<RequestDetailsPage />} />
-        </Route>
-        <Route element={session ? <Navigate to="/requests" replace /> : <Outlet />}>
-          <Route path="/login" element={<LoginPage onLogin={setSession} />} />
-          <Route path="/register" element={<RegisterPage />}></Route>
-        </Route>
-        <Route path="/" element={<Navigate to={session ? '/requests' : '/login'} replace />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+      {isRestoringSession ? (
+        <main className="container">
+          <main className="container">
+            <Loader label="Проверяем сессию" />
+          </main>
+        </main>
+      ) : restoreError ? (
+        <main className="container">
+          <p role="alert">{restoreError}</p>
+        </main>
+      ) : (
+        <Routes>
+          <Route element={session ? <Outlet /> : <Navigate to="/login" replace />}>
+            <Route path="/requests" element={<RequestsPage />} />
+            <Route path="/requests/:id" element={<RequestDetailsPage />} />
+          </Route>
+          <Route element={session ? <Navigate to="/requests" replace /> : <Outlet />}>
+            <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />
+            <Route path="/register" element={<RegisterPage />}></Route>
+          </Route>
+          <Route path="/" element={<Navigate to={session ? '/requests' : '/login'} replace />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      )}
     </>
   );
 }

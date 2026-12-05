@@ -16,6 +16,7 @@ type LoginPageProps = {
 export default function LoginPage({ onLogin }: LoginPageProps) {
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleLogin: SubmitEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
@@ -25,11 +26,14 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
     if (typeof email === 'string' && typeof password === 'string') {
       setError(null);
       try {
+        setIsSubmitting(true);
         const result = await login({ email, password });
         onLogin(result);
         navigate('/requests', { replace: true });
       } catch {
         setError('Неправильная почта или пароль');
+      } finally {
+        setIsSubmitting(false);
       }
     }
   };
@@ -59,7 +63,9 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
               <PasswordInput id="login-password" autoComplete="current-password" />
             </div>
 
-            <Button type="submit">Войти</Button>
+            <Button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Входим...' : 'Войти'}
+            </Button>
           </form>
           {error && (
             <p className={styles.error} role="alert">

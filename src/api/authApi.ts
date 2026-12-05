@@ -1,4 +1,19 @@
-import type { LoginCredentials, LoginResponse } from '../types/auth.ts';
+import type { User, LoginCredentials, LoginResponse } from '../types/auth.ts';
+import { authorizedFetch } from './apiClient.ts';
+
+export async function getCurrentUser(token: string): Promise<User | null> {
+  const response = await authorizedFetch('/api/auth/me', token);
+
+  if (response.status === 401) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error('Ошибка получения профиля');
+  }
+
+  return response.json();
+}
 
 export async function login(credentials: LoginCredentials): Promise<LoginResponse> {
   const response = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/login`, {

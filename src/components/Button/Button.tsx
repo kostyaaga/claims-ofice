@@ -6,6 +6,7 @@ type ButtonProps = {
   variant?: 'primary' | 'secondary' | 'danger';
   type?: 'button' | 'submit' | 'reset';
   onClick?: MouseEventHandler<HTMLButtonElement>;
+  disabled?: boolean;
 };
 
 export default function Button({
@@ -13,9 +14,15 @@ export default function Button({
   variant = 'primary',
   type = 'button',
   onClick,
+  disabled,
 }: ButtonProps) {
   return (
-    <button type={type} className={`${styles.button} ${styles[variant]}`} onClick={onClick}>
+    <button
+      type={type}
+      className={`${styles.button} ${styles[variant]}`}
+      onClick={onClick}
+      disabled={disabled}
+    >
       {children}
     </button>
   );

@@ -38,6 +38,34 @@
   }
 }
 
+.form > button[type='submit']:disabled {
+  background-color: #6b50cc;
+  cursor: wait;
+
+  &::before {
+    content: '';
+    box-sizing: border-box;
+    flex: 0 0 14px;
+    height: 14px;
+    border: 2px solid rgb(255 255 255 / 35%);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: login-spinner 700ms linear infinite;
+  }
+}
+
+@keyframes login-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form > button[type='submit']:disabled::before {
+    animation: none;
+  }
+}
+
 .field {
   display: grid;
   gap: 4px;

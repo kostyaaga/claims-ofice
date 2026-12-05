@@ -15,3 +15,8 @@ export type LoginResponse = {
   expires_in: number;
   user: User;
 };
+
+export type AuthSession = {
+  access_token: string;
+  user: User;
+};
