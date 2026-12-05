@@ -34,6 +34,8 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
 
+  const [page, setPage] = useState(1);
+
   const hasActiveFilters =
     selectedStatus !== 'all' || selectedPriority !== 'all' || debouncedSearch.length > 0;
 
@@ -51,6 +53,7 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
           selectedPriority,
           debouncedSearch,
           sortOrder,
+          page,
         );
 
         if (!cancelled) {
@@ -72,7 +75,7 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
     return () => {
       cancelled = true;
     };
-  }, [token, selectedStatus, selectedPriority, debouncedSearch, sortOrder]);
+  }, [token, selectedStatus, selectedPriority, debouncedSearch, sortOrder, page]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -87,6 +90,15 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
   };
 
   const tickets = ticketsResponse?.items ?? [];
+
+  let paginationText = '';
+
+  if (ticketsResponse && ticketsResponse.items.length > 0) {
+    const { page: responsePage, pageSize, items, total } = ticketsResponse;
+    const offset = (responsePage - 1) * pageSize;
+
+    paginationText = `Показано ${offset + 1}–${offset + items.length} из ${total}`;
+  }
 
   return (
     <>
@@ -248,24 +260,33 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
                     ))}
                   </ul>
                   <nav className={styles.pagination} aria-label="Страницы списка заявок">
-                    <span>Показано 1–6 из 9</span>
+                    <span>{paginationText}</span>
 
                     <div className={styles.paginationControls}>
                       <button
                         type="button"
                         className={styles.pageButton}
                         aria-label="Предыдущая страница"
-                        disabled
+                        onClick={() => {
+                          setPage(page - 1);
+                        }}
+                        disabled={page === 1}
                       >
                         ←
                       </button>
 
-                      <span>1 / 2</span>
+                      <span>
+                        {page} / {ticketsResponse?.pageCount}
+                      </span>
 
                       <button
                         type="button"
                         className={styles.pageButton}
                         aria-label="Следующая страница"
+                        onClick={() => {
+                          setPage(page + 1);
+                        }}
+                        disabled={page >= (ticketsResponse?.pageCount ?? 1)}
                       >
                         →
                       </button>

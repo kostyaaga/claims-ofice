@@ -7,8 +7,9 @@ export async function getTickets(
   priority: string,
   q: string,
   sort: string,
+  page: number,
 ): Promise<TicketsResponse> {
-  const params = new URLSearchParams({ status, priority, q, sort });
+  const params = new URLSearchParams({ status, priority, q, sort, page: String(page) });
   const response = await authorizedFetch(`/api/bid?${params.toString()}`, token);
 
   if (!response.ok) {
