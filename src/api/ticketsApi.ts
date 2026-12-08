@@ -73,6 +73,19 @@ export async function updateTicket(
   return response.json();
 }
 
+export async function deleteTicket(token: string, ticketId: number): Promise<void> {
+  const response = await authorizedFetch(`/api/bid/${ticketId}`, token, {
+    method: 'DELETE',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error('Не удалось удалить заявку');
+  }
+}
+
 export async function addTicketComment(
   token: string,
   ticketId: number,

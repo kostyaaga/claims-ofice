@@ -21,6 +21,7 @@ type TicketModalProps = {
   onClose: () => void;
   token: string;
   onUpdate?: (input: UpdateTicketInput) => Promise<void>;
+  onDelete?: () => Promise<void>;
 } & (
   | { mode: 'create'; ticket?: never; onCreate: (input: CreateTicketInput) => Promise<void> }
   | { mode: 'edit' | 'delete'; ticket: TicketDetails; onCreate?: never }
@@ -35,6 +36,7 @@ export default function TicketModal({
   token,
   onCreate,
   onUpdate,
+  onDelete,
 }: TicketModalProps) {
   const id = useId();
   const [users, setUsers] = useState<UserSummary[]>([]);
@@ -138,6 +140,21 @@ export default function TicketModal({
     }
   };
 
+  async function handleConfirmDelete() {
+    if (!onDelete || isSubmitting) return;
+
+    setError(null);
+    setIsSubmitting(true);
+
+    try {
+      await onDelete();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Не удалось удалить заявку.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   if (mode === 'delete') {
     return (
       <Modal title="Удалить заявку?" onClose={onClose}>
@@ -147,7 +164,14 @@ export default function TicketModal({
           <Button variant="secondary" onClick={onClose}>
             Отмена
           </Button>
-          <Button variant="danger">Удалить заявку</Button>
+          <Button
+            type="button"
+            variant="danger"
+            onClick={handleConfirmDelete}
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'Удаляем…' : 'Удалить заявку'}
+          </Button>
         </div>
       </Modal>
     );

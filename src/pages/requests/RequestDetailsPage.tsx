@@ -1,5 +1,5 @@
 import { type SubmitEventHandler, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 
 import {
   formatCommentTime,
@@ -8,7 +8,12 @@ import {
   statusLabels,
 } from './ticketLabels.ts';
 import type { TicketDetails, UpdateTicketInput } from '../../types/ticket.ts';
-import { addTicketComment, getTicketById, updateTicket } from '../../api/ticketsApi.ts';
+import {
+  addTicketComment,
+  deleteTicket,
+  getTicketById,
+  updateTicket,
+} from '../../api/ticketsApi.ts';
 
 import Button from '../../components/Button/Button.tsx';
 import TicketModal from '../../components/TicketModal/TicketModal.tsx';
@@ -30,6 +35,7 @@ function getInitials(author: string) {
 }
 
 export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
+  const navigate = useNavigate();
   const { id } = useParams();
   const [ticket, setTicket] = useState<TicketDetails | null>();
   const [error, setError] = useState<string | null>(null);
@@ -82,6 +88,12 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
     const result = await updateTicket(token, ticket.id, input);
     setTicket(result);
     setModalMode(null);
+  }
+
+  async function handleDeleteTicket() {
+    if (!ticket) return;
+    await deleteTicket(token, ticket.id);
+    navigate('/requests', { replace: true });
   }
 
   const handleAddComment: SubmitEventHandler<HTMLFormElement> = async (event) => {
@@ -260,6 +272,7 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
           token={token}
           onClose={() => setModalMode(null)}
           onUpdate={modalMode === 'edit' ? handleUpdateTicket : undefined}
+          onDelete={modalMode === 'delete' ? handleDeleteTicket : undefined}
         />
       )}
     </>
