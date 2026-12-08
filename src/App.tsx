@@ -86,7 +86,10 @@ function App() {
               path="/requests"
               element={session ? <RequestsPage token={session.access_token} /> : null}
             />
-            <Route path="/requests/:id" element={<RequestDetailsPage />} />
+            <Route
+              path="/requests/:id"
+              element={session ? <RequestDetailsPage token={session.access_token} /> : null}
+            />
           </Route>
           <Route element={session ? <Navigate to="/requests" replace /> : <Outlet />}>
             <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />

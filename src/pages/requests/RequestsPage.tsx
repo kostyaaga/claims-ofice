@@ -80,6 +80,7 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(search.trim());
+      setPage(1);
     }, 350);
 
     return () => clearTimeout(timer);
@@ -87,6 +88,7 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
 
   const toggleSort = () => {
     setSortOrder((previous) => (previous === 'asc' ? 'desc' : 'asc'));
+    setPage(1);
   };
 
   const tickets = ticketsResponse?.items ?? [];
@@ -119,7 +121,10 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
                 key={filter.id}
                 type="button"
                 className={styles.statusFilter}
-                onClick={() => setSelectedStatus(filter.id)}
+                onClick={() => {
+                  setSelectedStatus(filter.id);
+                  setPage(1);
+                }}
                 aria-pressed={filter.id === selectedStatus}
               >
                 {filter.label}
@@ -146,6 +151,7 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
                 const value = event.target.value;
                 if (value === 'all' || value === 'low' || value === 'normal' || value === 'high') {
                   setSelectedPriority(value);
+                  setPage(1);
                 }
               }}
             >

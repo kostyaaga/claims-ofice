@@ -25,7 +25,7 @@ export type TicketsResponse = {
 export type TicketComment = {
   id: number;
   author: string;
-  authorId: number;
+  authorId: number | null;
   text: string;
   time: string;
 };
