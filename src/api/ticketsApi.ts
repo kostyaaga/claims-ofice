@@ -3,6 +3,7 @@ import type {
   TicketDetails,
   TicketComment,
   CreateTicketInput,
+  UpdateTicketInput,
 } from '../types/ticket.ts';
 import { authorizedFetch } from './apiClient.ts';
 
@@ -47,6 +48,26 @@ export async function addTicket(token: string, input: CreateTicketInput): Promis
 
   if (!response.ok) {
     throw new Error('Не удалось создать заявку');
+  }
+
+  return response.json();
+}
+
+export async function updateTicket(
+  token: string,
+  ticketId: number,
+  input: UpdateTicketInput,
+): Promise<TicketDetails> {
+  const response = await authorizedFetch(`/api/bid/${ticketId}`, token, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(input),
+  });
+
+  if (!response.ok) {
+    throw new Error('Не удалось изменить заявку');
   }
 
   return response.json();

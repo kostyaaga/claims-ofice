@@ -38,6 +38,8 @@ export type CreateTicketInput = {
   assigneeId?: number | null;
 };
 
+export type UpdateTicketInput = Partial<CreateTicketInput> & { status?: TicketStatus };
+
 export type TicketComment = {
   id: number;
   author: string;

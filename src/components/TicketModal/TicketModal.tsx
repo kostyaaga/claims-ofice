@@ -1,6 +1,11 @@
 import { type SubmitEventHandler, useEffect, useId, useState } from 'react';
 
-import type { TicketDetails, TicketCategory, CreateTicketInput } from '../../types/ticket';
+import type {
+  TicketDetails,
+  TicketCategory,
+  CreateTicketInput,
+  UpdateTicketInput,
+} from '../../types/ticket';
 
 import Button from '../Button/Button';
 import Modal from '../Modal/Modal';
@@ -15,6 +20,7 @@ import styles from './TicketModal.module.scss';
 type TicketModalProps = {
   onClose: () => void;
   token: string;
+  onUpdate?: (input: UpdateTicketInput) => Promise<void>;
 } & (
   | { mode: 'create'; ticket?: never; onCreate: (input: CreateTicketInput) => Promise<void> }
   | { mode: 'edit' | 'delete'; ticket: TicketDetails; onCreate?: never }
@@ -22,7 +28,14 @@ type TicketModalProps = {
 
 const categories: TicketCategory[] = ['Доступы', 'Сеть', 'Оборудование', 'Программы'];
 
-export default function TicketModal({ mode, ticket, onClose, token, onCreate }: TicketModalProps) {
+export default function TicketModal({
+  mode,
+  ticket,
+  onClose,
+  token,
+  onCreate,
+  onUpdate,
+}: TicketModalProps) {
   const id = useId();
   const [users, setUsers] = useState<UserSummary[]>([]);
   const [assigneeValue, setAssigneeValue] = useState(() => String(ticket?.assigneeId ?? ''));
@@ -62,15 +75,15 @@ export default function TicketModal({ mode, ticket, onClose, token, onCreate }: 
     };
   }, [token, mode]);
 
-  const handleAddTicket: SubmitEventHandler<HTMLFormElement> = async (event) => {
+  const handleSubmit: SubmitEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
-    if (mode !== 'create' || isSubmitting) return;
     const formData = new FormData(event.currentTarget);
 
     const title = formData.get('title');
     const description = formData.get('description');
     const categoryValue = formData.get('category');
     const priority = formData.get('priority');
+    const status = formData.get('status');
 
     const category = categories.find((option) => option === categoryValue);
 
@@ -78,7 +91,8 @@ export default function TicketModal({ mode, ticket, onClose, token, onCreate }: 
       typeof title !== 'string' ||
       typeof description !== 'string' ||
       category === undefined ||
-      (priority !== 'low' && priority !== 'normal' && priority !== 'high')
+      (priority !== 'low' && priority !== 'normal' && priority !== 'high') ||
+      (status !== 'new' && status !== 'progress' && status !== 'done')
     ) {
       return;
     }
@@ -105,7 +119,18 @@ export default function TicketModal({ mode, ticket, onClose, token, onCreate }: 
     setIsSubmitting(true);
 
     try {
-      await onCreate(input);
+      if (mode === 'create') {
+        await onCreate(input);
+      } else if (mode === 'edit' && onUpdate) {
+        const status = formData.get('status');
+
+        if (status !== 'new' && status !== 'progress' && status !== 'done') {
+          setError('Выберите статус заявки.');
+          return;
+        }
+
+        await onUpdate({ ...input, status });
+      }
     } catch (error) {
       setError(error instanceof Error ? error.message : 'Не удалось создать заявку.');
     } finally {
@@ -133,10 +158,7 @@ export default function TicketModal({ mode, ticket, onClose, token, onCreate }: 
       {isLoading ? (
         <Loader />
       ) : (
-        <form
-          className={styles.form}
-          onSubmit={mode === 'create' ? handleAddTicket : (event) => event.preventDefault()}
-        >
+        <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.field}>
             <label htmlFor={`${id}-title`}>Название</label>
             <input

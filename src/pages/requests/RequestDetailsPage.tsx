@@ -7,8 +7,8 @@ import {
   priorityLabels,
   statusLabels,
 } from './ticketLabels.ts';
-import type { TicketDetails } from '../../types/ticket.ts';
-import { addTicketComment, getTicketById } from '../../api/ticketsApi.ts';
+import type { TicketDetails, UpdateTicketInput } from '../../types/ticket.ts';
+import { addTicketComment, getTicketById, updateTicket } from '../../api/ticketsApi.ts';
 
 import Button from '../../components/Button/Button.tsx';
 import TicketModal from '../../components/TicketModal/TicketModal.tsx';
@@ -76,6 +76,13 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
       cancelled = true;
     };
   }, [token, id]);
+
+  async function handleUpdateTicket(input: UpdateTicketInput) {
+    if (!ticket) return;
+    const result = await updateTicket(token, ticket.id, input);
+    setTicket(result);
+    setModalMode(null);
+  }
 
   const handleAddComment: SubmitEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
@@ -252,6 +259,7 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
           ticket={ticket}
           token={token}
           onClose={() => setModalMode(null)}
+          onUpdate={modalMode === 'edit' ? handleUpdateTicket : undefined}
         />
       )}
     </>
