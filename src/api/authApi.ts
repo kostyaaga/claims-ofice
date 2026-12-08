@@ -1,4 +1,10 @@
-import type { User, LoginCredentials, LoginResponse, RegisterCredentials } from '../types/auth.ts';
+import type {
+  User,
+  LoginCredentials,
+  LoginResponse,
+  RegisterCredentials,
+  UserSummary,
+} from '../types/auth.ts';
 import { authorizedFetch } from './apiClient.ts';
 
 export async function getCurrentUser(token: string): Promise<User | null> {
@@ -50,6 +56,16 @@ export async function register(credentials: RegisterCredentials): Promise<LoginR
 
   if (!response.ok) {
     throw new Error('Не удалось зарегистрироваться. Попробуйте позже');
+  }
+
+  return response.json();
+}
+
+export async function getUsers(token: string): Promise<UserSummary[]> {
+  const response = await authorizedFetch('/api/users', token);
+
+  if (!response.ok) {
+    throw new Error('Не удалось получить список пользователей');
   }
 
   return response.json();

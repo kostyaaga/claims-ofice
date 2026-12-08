@@ -68,6 +68,51 @@
   justify-content: flex-end;
   gap: 8px;
 }
+.submitError {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #f0ccd8;
+  border-radius: 8px;
+  background-color: #faebf0;
+  color: #a3284b;
+  font-size: 13px;
+  line-height: 19px;
+  overflow-wrap: anywhere;
+}
+
+.actions > button[type='submit'] {
+  inline-size: 192px;
+  max-inline-size: 100%;
+  white-space: nowrap;
+}
+
+.actions > button[type='submit']:disabled {
+  background-color: #6b50cc;
+  cursor: wait;
+
+  &::before {
+    content: '';
+    box-sizing: border-box;
+    flex: 0 0 14px;
+    height: 14px;
+    border: 2px solid rgb(255 255 255 / 35%);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: ticket-submit-spin 700ms linear infinite;
+  }
+}
+
+@keyframes ticket-submit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actions > button[type='submit']:disabled::before {
+    animation: none;
+  }
+}
 
 @media (max-width: 480px) {
   .fieldGrid {

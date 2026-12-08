@@ -1,17 +1,117 @@
-import { useId } from 'react';
-import type { TicketDetails } from '../../types/ticket';
+import { type SubmitEventHandler, useEffect, useId, useState } from 'react';
+
+import type { TicketDetails, TicketCategory, CreateTicketInput } from '../../types/ticket';
+
 import Button from '../Button/Button';
 import Modal from '../Modal/Modal';
+
+import type { UserSummary } from '../../types/auth.ts';
+import { getUsers } from '../../api/authApi.ts';
+
+import Loader from '../Loader/Loader.tsx';
+
 import styles from './TicketModal.module.scss';
 
-type TicketModalProps = { onClose: () => void } & (
-  { mode: 'create'; ticket?: never } | { mode: 'edit' | 'delete'; ticket: TicketDetails }
+type TicketModalProps = {
+  onClose: () => void;
+  token: string;
+} & (
+  | { mode: 'create'; ticket?: never; onCreate: (input: CreateTicketInput) => Promise<void> }
+  | { mode: 'edit' | 'delete'; ticket: TicketDetails; onCreate?: never }
 );
 
-const categories = ['Доступы', 'Сеть', 'Оборудование', 'Программы'];
+const categories: TicketCategory[] = ['Доступы', 'Сеть', 'Оборудование', 'Программы'];
 
-export default function TicketModal({ mode, ticket, onClose }: TicketModalProps) {
+export default function TicketModal({ mode, ticket, onClose, token, onCreate }: TicketModalProps) {
   const id = useId();
+  const [users, setUsers] = useState<UserSummary[]>([]);
+  const [assigneeValue, setAssigneeValue] = useState(() => String(ticket?.assigneeId ?? ''));
+  const [error, setError] = useState<string | null>(null);
+  const [errorUsers, setErrorUsers] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (mode === 'delete') return;
+    async function loadUsers() {
+      setIsLoading(true);
+      setErrorUsers(null);
+      try {
+        const result = await getUsers(token);
+        if (!cancelled) {
+          setUsers(result);
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setErrorUsers(
+            error instanceof Error ? error.message : 'Не удалось загрузить пользователей.',
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    void loadUsers();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [token, mode]);
+
+  const handleAddTicket: SubmitEventHandler<HTMLFormElement> = async (event) => {
+    event.preventDefault();
+    if (mode !== 'create' || isSubmitting) return;
+    const formData = new FormData(event.currentTarget);
+
+    const title = formData.get('title');
+    const description = formData.get('description');
+    const categoryValue = formData.get('category');
+    const priority = formData.get('priority');
+
+    const category = categories.find((option) => option === categoryValue);
+
+    if (
+      typeof title !== 'string' ||
+      typeof description !== 'string' ||
+      category === undefined ||
+      (priority !== 'low' && priority !== 'normal' && priority !== 'high')
+    ) {
+      return;
+    }
+
+    const input: CreateTicketInput = {
+      title: title.trim(),
+      description: description.trim(),
+      category,
+      priority,
+      assigneeId: assigneeValue === '' ? null : Number(assigneeValue),
+    };
+
+    if (input.title.length < 5 || input.title.length > 100) {
+      setError('Название должно содержать от 5 до 100 символов.');
+      return;
+    }
+
+    if (input.description.length < 10 || input.description.length > 1000) {
+      setError('Описание должно содержать от 10 до 1000 символов.');
+      return;
+    }
+
+    setError(null);
+    setIsSubmitting(true);
+
+    try {
+      await onCreate(input);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Не удалось создать заявку.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   if (mode === 'delete') {
     return (
@@ -30,95 +130,124 @@ export default function TicketModal({ mode, ticket, onClose }: TicketModalProps)
 
   return (
     <Modal title={mode === 'create' ? 'Новая заявка' : 'Редактировать заявку'} onClose={onClose}>
-      <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
-        <div className={styles.field}>
-          <label htmlFor={`${id}-title`}>Название</label>
-          <input
-            id={`${id}-title`}
-            name="title"
-            placeholder="Что случилось?"
-            defaultValue={ticket?.title ?? ''}
-            required
-          />
-        </div>
-
-        <div className={styles.field}>
-          <label htmlFor={`${id}-description`}>Описание</label>
-          <textarea
-            id={`${id}-description`}
-            name="description"
-            rows={3}
-            placeholder="Опишите проблему"
-            defaultValue={ticket?.description ?? ''}
-            required
-          />
-        </div>
-
-        <div className={styles.fieldGrid}>
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <form
+          className={styles.form}
+          onSubmit={mode === 'create' ? handleAddTicket : (event) => event.preventDefault()}
+        >
           <div className={styles.field}>
-            <label htmlFor={`${id}-category`}>Категория</label>
-            <select
-              id={`${id}-category`}
-              name="category"
-              defaultValue={ticket?.category ?? ''}
+            <label htmlFor={`${id}-title`}>Название</label>
+            <input
+              id={`${id}-title`}
+              name="title"
+              placeholder="Что случилось?"
+              defaultValue={ticket?.title ?? ''}
               required
-            >
-              <option value="" disabled>
-                Выберите
-              </option>
-              {categories.map((category) => (
-                <option key={category} value={category}>
-                  {category}
-                </option>
-              ))}
-            </select>
+            />
           </div>
 
           <div className={styles.field}>
-            <label htmlFor={`${id}-priority`}>Приоритет</label>
-            <select
-              id={`${id}-priority`}
-              name="priority"
-              defaultValue={ticket?.priority ?? 'medium'}
-            >
-              <option value="low">Низкий</option>
-              <option value="medium">Средний</option>
-              <option value="high">Высокий</option>
-            </select>
+            <label htmlFor={`${id}-description`}>Описание</label>
+            <textarea
+              id={`${id}-description`}
+              name="description"
+              rows={3}
+              placeholder="Опишите проблему"
+              defaultValue={ticket?.description ?? ''}
+              required
+            />
           </div>
 
-          {mode === 'edit' && (
+          <div className={styles.fieldGrid}>
             <div className={styles.field}>
-              <label htmlFor={`${id}-status`}>Статус</label>
-              <select id={`${id}-status`} name="status" defaultValue={ticket.status}>
-                <option value="new">Новая</option>
-                <option value="in-progress">В работе</option>
-                <option value="resolved">Решена</option>
+              <label htmlFor={`${id}-category`}>Категория</label>
+              <select
+                id={`${id}-category`}
+                name="category"
+                defaultValue={ticket?.category ?? ''}
+                required
+              >
+                <option value="" disabled>
+                  Выберите
+                </option>
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
               </select>
             </div>
+
+            <div className={styles.field}>
+              <label htmlFor={`${id}-priority`}>Приоритет</label>
+              <select
+                id={`${id}-priority`}
+                name="priority"
+                defaultValue={ticket?.priority ?? 'medium'}
+              >
+                <option value="low">Низкий</option>
+                <option value="normal">Средний</option>
+                <option value="high">Высокий</option>
+              </select>
+            </div>
+
+            {mode === 'edit' && (
+              <div className={styles.field}>
+                <label htmlFor={`${id}-status`}>Статус</label>
+                <select id={`${id}-status`} name="status" defaultValue={ticket.status}>
+                  <option value="new">Новая</option>
+                  <option value="progress">В работе</option>
+                  <option value="done">Решена</option>
+                </select>
+              </div>
+            )}
+
+            <div className={styles.field}>
+              <label htmlFor={`${id}-assignee`}>Исполнитель</label>
+              <select
+                id={`${id}-assignee`}
+                name="assigneeId"
+                value={assigneeValue}
+                onChange={(event) => setAssigneeValue(event.currentTarget.value)}
+              >
+                <option value="">Не назначен</option>
+                {users.map((user) => (
+                  <option key={user.id} value={user.id}>
+                    {user.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {error && (
+            <p className={styles.submitError} role="alert">
+              {error}
+            </p>
           )}
 
-          <div className={styles.field}>
-            <label htmlFor={`${id}-assignee`}>Исполнитель</label>
-            <select id={`${id}-assignee`} name="assigneeId" defaultValue={ticket?.assigneeId ?? ''}>
-              <option value="">Не назначен</option>
-              {ticket?.assigneeId != null && (
-                <option value={ticket.assigneeId}>{ticket.assignee}</option>
-              )}
-              {ticket?.assigneeId !== 1 && <option value="1">Анна Волкова</option>}
-            </select>
-          </div>
-        </div>
+          {errorUsers && (
+            <p className={styles.submitError} role="alert">
+              {errorUsers}
+            </p>
+          )}
 
-        <div className={styles.actions}>
-          <Button variant="secondary" onClick={onClose}>
-            Отмена
-          </Button>
-          <Button type="submit">
-            {mode === 'create' ? 'Создать заявку' : 'Сохранить изменения'}
-          </Button>
-        </div>
-      </form>
+          <div className={styles.actions}>
+            <Button variant="secondary" onClick={onClose}>
+              Отмена
+            </Button>
+            <Button type="submit" disabled={isSubmitting}>
+              {mode === 'create'
+                ? isSubmitting
+                  ? 'Создаём заявку…'
+                  : 'Создать заявку'
+                : 'Сохранить изменения'}
+            </Button>
+          </div>
+        </form>
+      )}
     </Modal>
   );
 }

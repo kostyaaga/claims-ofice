@@ -1,9 +1,14 @@
 import { Link } from 'react-router';
 import { useEffect, useState } from 'react';
 
-import type { TicketPriority, TicketsResponse, TicketStatus } from '../../types/ticket.ts';
+import type {
+  CreateTicketInput,
+  TicketPriority,
+  TicketsResponse,
+  TicketStatus,
+} from '../../types/ticket.ts';
 import { formatTicketDate, priorityLabels, statusLabels } from './ticketLabels.ts';
-import { getTickets } from '../../api/ticketsApi.ts';
+import { addTicket, getTickets } from '../../api/ticketsApi.ts';
 
 import Button from '../../components/Button/Button.tsx';
 import TicketModal from '../../components/TicketModal/TicketModal.tsx';
@@ -26,7 +31,9 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
   const [ticketsResponse, setTicketsResponse] = useState<TicketsResponse | null>();
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   const [selectedStatus, setSelectedStatus] = useState<TicketStatus | 'all'>('all');
   const [selectedPriority, setSelectedPriority] = useState<TicketPriority | 'all'>('all');
@@ -75,7 +82,7 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
     return () => {
       cancelled = true;
     };
-  }, [token, selectedStatus, selectedPriority, debouncedSearch, sortOrder, page]);
+  }, [token, selectedStatus, selectedPriority, debouncedSearch, sortOrder, page, reloadKey]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -85,6 +92,12 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
 
     return () => clearTimeout(timer);
   }, [search]);
+
+  async function handleCreateTicket(input: CreateTicketInput) {
+    await addTicket(token, input);
+    setIsCreateOpen(false);
+    setReloadKey((previous) => previous + 1);
+  }
 
   const toggleSort = () => {
     setSortOrder((previous) => (previous === 'asc' ? 'desc' : 'asc'));
@@ -304,7 +317,14 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
           )}
         </div>
       </main>
-      {isCreateOpen && <TicketModal mode="create" onClose={() => setIsCreateOpen(false)} />}
+      {isCreateOpen && (
+        <TicketModal
+          mode="create"
+          token={token}
+          onClose={() => setIsCreateOpen(false)}
+          onCreate={handleCreateTicket}
+        />
+      )}
     </>
   );
 }

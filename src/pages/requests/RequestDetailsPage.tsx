@@ -247,7 +247,12 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
         </main>
       )}
       {ticket && modalMode && (
-        <TicketModal mode={modalMode} ticket={ticket} onClose={() => setModalMode(null)} />
+        <TicketModal
+          mode={modalMode}
+          ticket={ticket}
+          token={token}
+          onClose={() => setModalMode(null)}
+        />
       )}
     </>
   );

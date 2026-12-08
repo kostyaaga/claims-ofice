@@ -1,4 +1,9 @@
-import type { TicketsResponse, TicketDetails, TicketComment } from '../types/ticket.ts';
+import type {
+  TicketsResponse,
+  TicketDetails,
+  TicketComment,
+  CreateTicketInput,
+} from '../types/ticket.ts';
 import { authorizedFetch } from './apiClient.ts';
 
 export async function getTickets(
@@ -26,6 +31,22 @@ export async function getTicketById(token: string, id: number): Promise<TicketDe
 
   if (!response.ok) {
     throw new Error('Не удалось загрузить заявку');
+  }
+
+  return response.json();
+}
+
+export async function addTicket(token: string, input: CreateTicketInput): Promise<TicketDetails> {
+  const response = await authorizedFetch(`/api/bid`, token, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(input),
+  });
+
+  if (!response.ok) {
+    throw new Error('Не удалось создать заявку');
   }
 
   return response.json();

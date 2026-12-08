@@ -24,3 +24,5 @@ export type AuthSession = {
   access_token: string;
   user: User;
 };
+
+export type UserSummary = Pick<User, 'id' | 'name'>;
