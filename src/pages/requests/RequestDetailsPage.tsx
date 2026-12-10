@@ -93,6 +93,7 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
   async function handleDeleteTicket() {
     if (!ticket) return;
     await deleteTicket(token, ticket.id);
+    //TODO если не удастся удалить заявку?
     navigate('/requests', { replace: true });
   }
 
@@ -134,6 +135,7 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
     }
   };
 
+  //TODO разбить на компоненты
   return (
     <>
       {isLoading ? (
@@ -170,6 +172,7 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
               <div className={styles.content}>
                 <section className={`${styles.panel} ${styles.description}`}>
                   <h2 className={styles.panelTitle}>Описание</h2>
+                  {/*//TODO вынести в ui*/}
                   <p className={styles.descriptionText}>
                     {ticket.description || 'Описание не добавлено'}
                   </p>
@@ -225,6 +228,7 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
                   {ticket.comments.length > 0 ? (
                     <ul className={styles.commentList}>
                       {ticket.comments.map((comment) => (
+                        //TODO в отдельный компонент
                         <li key={comment.id} className={styles.comment}>
                           <span className={styles.avatar} aria-hidden="true">
                             {getInitials(comment.author)}
