@@ -10,6 +10,8 @@ import { authorizedFetch } from './apiClient.ts';
 export async function getCurrentUser(token: string): Promise<User | null> {
   const response = await authorizedFetch('/api/auth/me', token);
 
+
+  //TODO перенести проверку на 401 в authorizedFetch и разлогинивать там
   if (response.status === 401) {
     return null;
   }

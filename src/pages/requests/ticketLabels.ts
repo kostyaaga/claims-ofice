@@ -15,7 +15,7 @@ export const priorityLabels: Record<TicketPriority, string> = {
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
   day: 'numeric',
   month: 'short',
-  timeZone: 'Asia/Tomsk',
+  timeZone: 'Asia/Tomsk', //TODO тут надо не томск смотреть, а текущий пояс пользователя
 });
 
 const timeFormatter = new Intl.DateTimeFormat('ru-RU', {

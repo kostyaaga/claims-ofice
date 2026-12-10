@@ -48,6 +48,7 @@ export default function RegisterPage({ onLogin }: RegisterPageProps) {
           <p className={styles.description}>Создайте аккаунт для работы с заявками.</p>
 
           <form className={styles.form} onSubmit={handleRegister}>
+            {/*TODO вынести input в отдельный компонент */}
             <div className={styles.field}>
               <label htmlFor="register-name">Имя</label>
               <input

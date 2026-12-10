@@ -106,8 +106,8 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
 
   const tickets = ticketsResponse?.items ?? [];
 
-  let paginationText = '';
-
+  let paginationText;
+  //TODO лучше вынести в функцию
   if (ticketsResponse && ticketsResponse.items.length > 0) {
     const { page: responsePage, pageSize, items, total } = ticketsResponse;
     const offset = (responsePage - 1) * pageSize;
@@ -115,6 +115,7 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
     paginationText = `Показано ${offset + 1}–${offset + items.length} из ${total}`;
   }
 
+  //TODO разбить на компоненты
   return (
     <>
       <main className="container">

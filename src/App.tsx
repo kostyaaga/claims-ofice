@@ -11,8 +11,9 @@ import RegisterPage from './pages/auth/RegisterPage.tsx';
 import NotFoundPage from './pages/not-found/NotFoundPage.tsx';
 import { getCurrentUser } from './api/authApi.ts';
 import Loader from './components/Loader/Loader.tsx';
-
+//TODO менять title в зависимости от страницы + фавикон
 function App() {
+  //TODO заменить на провайдер или стор
   const [session, setSession] = useState<AuthSession | null>(null);
   const navigate = useNavigate();
   const [isRestoringSession, setIsRestoringSession] = useState(true);
@@ -23,6 +24,7 @@ function App() {
 
     async function restoreSession() {
       try {
+        //TODO хранение токена в куки
         const token = sessionStorage.getItem('accessToken');
 
         if (!token) return;
@@ -55,11 +57,14 @@ function App() {
     };
   }, []);
 
+  //TODO убрать отсюда логин и поместить его во внутрь страницы
   function handleLogin(result: LoginResponse) {
     sessionStorage.setItem('accessToken', result.access_token);
     setSession(result);
   }
 
+
+  //TODO поместить его во внутрь страницы
   function handleLogout() {
     sessionStorage.removeItem('accessToken');
     setSession(null);
