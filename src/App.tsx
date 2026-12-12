@@ -1,7 +1,5 @@
-import { Routes, Route, useNavigate, Outlet, Navigate } from 'react-router';
-import { useEffect, useState } from 'react';
-
-import type { AuthSession, LoginResponse } from './types/auth.ts';
+import { Routes, Route, Outlet, Navigate } from 'react-router';
+import { useAuth } from './auth/useAuth.ts';
 
 import RequestsPage from './pages/requests/RequestsPage.tsx';
 import RequestDetailsPage from './pages/requests/RequestDetailsPage.tsx';
@@ -9,66 +7,14 @@ import Header from './components/Header/Header.tsx';
 import LoginPage from './pages/auth/LoginPage.tsx';
 import RegisterPage from './pages/auth/RegisterPage.tsx';
 import NotFoundPage from './pages/not-found/NotFoundPage.tsx';
-import { getCurrentUser } from './api/authApi.ts';
 import Loader from './components/Loader/Loader.tsx';
 
 function App() {
-  const [session, setSession] = useState<AuthSession | null>(null);
-  const navigate = useNavigate();
-  const [isRestoringSession, setIsRestoringSession] = useState(true);
-  const [restoreError, setRestoreError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function restoreSession() {
-      try {
-        const token = sessionStorage.getItem('accessToken');
-
-        if (!token) return;
-
-        const user = await getCurrentUser(token);
-
-        if (cancelled) return;
-
-        if (user === null) {
-          sessionStorage.removeItem('accessToken');
-          return;
-        }
-
-        setSession({ access_token: token, user });
-      } catch {
-        if (!cancelled) {
-          setRestoreError('Не удалось проверить сессию. Попробуйте обновить страницу.');
-        }
-      } finally {
-        if (!cancelled) {
-          setIsRestoringSession(false);
-        }
-      }
-    }
-
-    void restoreSession();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  function handleLogin(result: LoginResponse) {
-    sessionStorage.setItem('accessToken', result.access_token);
-    setSession(result);
-  }
-
-  function handleLogout() {
-    sessionStorage.removeItem('accessToken');
-    setSession(null);
-    navigate('/login', { replace: true });
-  }
+  const { user, login, logout, isRestoringSession, restoreError } = useAuth();
 
   return (
     <>
-      <Header userName={session?.user.name} onLogout={handleLogout} />
+      <Header userName={user?.name} onLogout={logout} />
       {isRestoringSession ? (
         <main className="container">
           <main className="container">
@@ -81,21 +27,15 @@ function App() {
         </main>
       ) : (
         <Routes>
-          <Route element={session ? <Outlet /> : <Navigate to="/login" replace />}>
-            <Route
-              path="/requests"
-              element={session ? <RequestsPage token={session.access_token} /> : null}
-            />
-            <Route
-              path="/requests/:id"
-              element={session ? <RequestDetailsPage token={session.access_token} /> : null}
-            />
+          <Route element={user ? <Outlet /> : <Navigate to="/login" replace />}>
+            <Route path="/requests" element={user ? <RequestsPage /> : null} />
+            <Route path="/requests/:id" element={user ? <RequestDetailsPage /> : null} />
           </Route>
-          <Route element={session ? <Navigate to="/requests" replace /> : <Outlet />}>
-            <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />
-            <Route path="/register" element={<RegisterPage onLogin={handleLogin} />}></Route>
+          <Route element={user ? <Navigate to="/requests" replace /> : <Outlet />}>
+            <Route path="/login" element={<LoginPage onLogin={login} />} />
+            <Route path="/register" element={<RegisterPage onLogin={login} />}></Route>
           </Route>
-          <Route path="/" element={<Navigate to={session ? '/requests' : '/login'} replace />} />
+          <Route path="/" element={<Navigate to={user ? '/requests' : '/login'} replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       )}

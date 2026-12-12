@@ -7,8 +7,8 @@ import type {
 } from '../types/auth.ts';
 import { authorizedFetch } from './apiClient.ts';
 
-export async function getCurrentUser(token: string): Promise<User | null> {
-  const response = await authorizedFetch('/api/auth/me', token);
+export async function getCurrentUser(): Promise<User | null> {
+  const response = await authorizedFetch('/api/auth/me');
 
   if (response.status === 401) {
     return null;
@@ -61,8 +61,8 @@ export async function register(credentials: RegisterCredentials): Promise<LoginR
   return response.json();
 }
 
-export async function getUsers(token: string): Promise<UserSummary[]> {
-  const response = await authorizedFetch('/api/users', token);
+export async function getUsers(): Promise<UserSummary[]> {
+  const response = await authorizedFetch('/api/users');
 
   if (!response.ok) {
     throw new Error('Не удалось получить список пользователей');

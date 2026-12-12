@@ -19,7 +19,6 @@ import styles from './TicketModal.module.scss';
 
 type TicketModalProps = {
   onClose: () => void;
-  token: string;
   onUpdate?: (input: UpdateTicketInput) => Promise<void>;
   onDelete?: () => Promise<void>;
 } & (
@@ -33,7 +32,6 @@ export default function TicketModal({
   mode,
   ticket,
   onClose,
-  token,
   onCreate,
   onUpdate,
   onDelete,
@@ -53,7 +51,7 @@ export default function TicketModal({
       setIsLoading(true);
       setErrorUsers(null);
       try {
-        const result = await getUsers(token);
+        const result = await getUsers();
         if (!cancelled) {
           setUsers(result);
         }
@@ -75,7 +73,7 @@ export default function TicketModal({
     return () => {
       cancelled = true;
     };
-  }, [token, mode]);
+  }, [mode]);
 
   const handleSubmit: SubmitEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();

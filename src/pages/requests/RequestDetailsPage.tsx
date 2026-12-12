@@ -21,10 +21,6 @@ import Loader from '../../components/Loader/Loader.tsx';
 
 import styles from './RequestDetailsPage.module.scss';
 
-type RequestDetailsPageProps = {
-  token: string;
-};
-
 function getInitials(author: string) {
   return author
     .trim()
@@ -34,7 +30,7 @@ function getInitials(author: string) {
     .join('');
 }
 
-export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
+export default function RequestDetailsPage() {
   const navigate = useNavigate();
   const { id } = useParams();
   const [ticket, setTicket] = useState<TicketDetails | null>();
@@ -60,7 +56,7 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
           return;
         }
 
-        const result = await getTicketById(token, ticketId);
+        const result = await getTicketById(ticketId);
 
         if (!cancelled) {
           setTicket(result);
@@ -81,18 +77,18 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
     return () => {
       cancelled = true;
     };
-  }, [token, id]);
+  }, [id]);
 
   async function handleUpdateTicket(input: UpdateTicketInput) {
     if (!ticket) return;
-    const result = await updateTicket(token, ticket.id, input);
+    const result = await updateTicket(ticket.id, input);
     setTicket(result);
     setModalMode(null);
   }
 
   async function handleDeleteTicket() {
     if (!ticket) return;
-    await deleteTicket(token, ticket.id);
+    await deleteTicket(ticket.id);
     navigate('/requests', { replace: true });
   }
 
@@ -113,7 +109,7 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
     setIsSendingComment(true);
 
     try {
-      const comment = await addTicketComment(token, ticketId, text);
+      const comment = await addTicketComment(ticketId, text);
 
       setTicket((previousTicket) => {
         if (!previousTicket || previousTicket.id !== ticketId) {
@@ -269,7 +265,6 @@ export default function RequestDetailsPage({ token }: RequestDetailsPageProps) {
         <TicketModal
           mode={modalMode}
           ticket={ticket}
-          token={token}
           onClose={() => setModalMode(null)}
           onUpdate={modalMode === 'edit' ? handleUpdateTicket : undefined}
           onDelete={modalMode === 'delete' ? handleDeleteTicket : undefined}

@@ -16,10 +16,6 @@ import TicketModal from '../../components/TicketModal/TicketModal.tsx';
 import styles from './RequestsPage.module.scss';
 import Loader from '../../components/Loader/Loader.tsx';
 
-type RequestDetailsPageProps = {
-  token: string;
-};
-
 const statusFilters: { id: TicketStatus | 'all'; label: string }[] = [
   { id: 'all', label: 'Все' },
   { id: 'new', label: 'Новые' },
@@ -27,7 +23,7 @@ const statusFilters: { id: TicketStatus | 'all'; label: string }[] = [
   { id: 'done', label: 'Решённые' },
 ];
 
-export default function RequestsPage({ token }: RequestDetailsPageProps) {
+export default function RequestsPage() {
   const [ticketsResponse, setTicketsResponse] = useState<TicketsResponse | null>();
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -55,7 +51,6 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
 
       try {
         const result = await getTickets(
-          token,
           selectedStatus,
           selectedPriority,
           debouncedSearch,
@@ -82,7 +77,7 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
     return () => {
       cancelled = true;
     };
-  }, [token, selectedStatus, selectedPriority, debouncedSearch, sortOrder, page, reloadKey]);
+  }, [selectedStatus, selectedPriority, debouncedSearch, sortOrder, page, reloadKey]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -94,7 +89,7 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
   }, [search]);
 
   async function handleCreateTicket(input: CreateTicketInput) {
-    await addTicket(token, input);
+    await addTicket(input);
     setIsCreateOpen(false);
     setReloadKey((previous) => previous + 1);
   }
@@ -320,7 +315,6 @@ export default function RequestsPage({ token }: RequestDetailsPageProps) {
       {isCreateOpen && (
         <TicketModal
           mode="create"
-          token={token}
           onClose={() => setIsCreateOpen(false)}
           onCreate={handleCreateTicket}
         />
