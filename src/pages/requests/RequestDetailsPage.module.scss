@@ -161,63 +161,6 @@
   }
 }
 
-.statusBadge,
-.priorityLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  line-height: 17px;
-  white-space: nowrap;
-
-  &::before {
-    content: '';
-    box-sizing: border-box;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: currentColor;
-  }
-}
-
-.statusBadge {
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-weight: 600;
-
-  &[data-status='new'] {
-    background-color: #eee9ff;
-    color: #5633c5;
-  }
-
-  &[data-status='progress'] {
-    background-color: #fff0dd;
-    color: #794705;
-  }
-
-  &[data-status='done'] {
-    background-color: #e8f6f0;
-    color: #116b56;
-  }
-}
-
-.priorityLabel {
-  color: #625b73;
-
-  &[data-priority='high'] {
-    color: #a3284b;
-  }
-
-  &[data-priority='normal'] {
-    color: #794705;
-  }
-
-  &[data-priority='low']::before {
-    border: 1px solid currentColor;
-    background-color: transparent;
-  }
-}
-
 .comments {
   grid-area: comments;
 }

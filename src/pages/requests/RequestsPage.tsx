@@ -7,14 +7,16 @@ import type {
   TicketsResponse,
   TicketStatus,
 } from '../../types/ticket.ts';
-import { formatTicketDate, priorityLabels, statusLabels } from './ticketLabels.ts';
+import { formatTicketDate } from './ticketLabels.ts';
 import { addTicket, getTickets } from '../../api/ticketsApi.ts';
 
 import Button from '../../components/Button/Button.tsx';
 import TicketModal from '../../components/TicketModal/TicketModal.tsx';
+import TicketStatusBadge from '../../components/TicketStatusBadge/TicketStatusBadge.tsx';
 
 import styles from './RequestsPage.module.scss';
 import Loader from '../../components/Loader/Loader.tsx';
+import TicketPriorityLabel from '../../components/TicketPriorityLabel/TicketPriorityLabel.tsx';
 
 const statusFilters: { id: TicketStatus | 'all'; label: string }[] = [
   { id: 'all', label: 'Все' },
@@ -221,18 +223,11 @@ export default function RequestsPage() {
                             </td>
 
                             <td>
-                              <span className={styles.statusBadge} data-status={ticket.status}>
-                                {statusLabels[ticket.status]}
-                              </span>
+                              <TicketStatusBadge status={ticket.status} />
                             </td>
 
                             <td>
-                              <span
-                                className={styles.priorityLabel}
-                                data-priority={ticket.priority}
-                              >
-                                {priorityLabels[ticket.priority]}
-                              </span>
+                              <TicketPriorityLabel priority={ticket.priority} />
                             </td>
 
                             <td>
@@ -260,12 +255,8 @@ export default function RequestsPage() {
                         </div>
 
                         <div className={styles.cardFooter}>
-                          <span className={styles.statusBadge} data-status={ticket.status}>
-                            {statusLabels[ticket.status]}
-                          </span>
-                          <span className={styles.priorityLabel} data-priority={ticket.priority}>
-                            {priorityLabels[ticket.priority]}
-                          </span>
+                          <TicketStatusBadge status={ticket.status} />
+                          <TicketPriorityLabel priority={ticket.priority} />
                           <time className={styles.ticketDate} dateTime={ticket.created}>
                             {formatTicketDate(ticket.created)}
                           </time>

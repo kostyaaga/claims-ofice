@@ -1,0 +1,31 @@
+.priorityLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #625b73;
+  font-size: 12px;
+  line-height: 17px;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    box-sizing: border-box;
+    flex: 0 0 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  &[data-priority='high'] {
+    color: #a3284b;
+  }
+
+  &[data-priority='normal']::before {
+    background-color: #794705;
+  }
+
+  &[data-priority='low']::before {
+    border: 1px solid currentColor;
+    background-color: transparent;
+  }
+}

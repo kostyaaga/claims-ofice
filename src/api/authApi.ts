@@ -13,11 +13,6 @@ export async function getCurrentUser(): Promise<User | null> {
   if (response.status === 401) {
     return null;
   }
-
-  if (!response.ok) {
-    throw new Error('Ошибка получения профиля');
-  }
-
   return response.json();
 }
 

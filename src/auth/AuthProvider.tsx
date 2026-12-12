@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useEffect, useState } from 'react';
+import { createContext, type ReactNode, useCallback, useEffect, useState } from 'react';
 
 import type { LoginResponse, User } from '../types/auth.ts';
 import { getAccessToken, removeAccessToken, setAccessToken } from './authToken.ts';
@@ -61,10 +61,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setUser(result.user);
   }
 
-  function logout() {
+  const logout = useCallback(() => {
     removeAccessToken();
     setUser(null);
-  }
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('auth:unauthorized', logout);
+
+    return () => {
+      window.removeEventListener('auth:unauthorized', logout);
+    };
+  }, [logout]);
 
   return (
     <AuthContext.Provider value={{ user, isRestoringSession, login, logout, restoreError }}>

@@ -1,12 +1,7 @@
 import { type SubmitEventHandler, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 
-import {
-  formatCommentTime,
-  formatTicketDate,
-  priorityLabels,
-  statusLabels,
-} from './ticketLabels.ts';
+import { formatCommentTime, formatTicketDate } from './ticketLabels.ts';
 import type { TicketDetails, UpdateTicketInput } from '../../types/ticket.ts';
 import {
   addTicketComment,
@@ -18,8 +13,10 @@ import {
 import Button from '../../components/Button/Button.tsx';
 import TicketModal from '../../components/TicketModal/TicketModal.tsx';
 import Loader from '../../components/Loader/Loader.tsx';
+import TicketStatusBadge from '../../components/TicketStatusBadge/TicketStatusBadge.tsx';
 
 import styles from './RequestDetailsPage.module.scss';
+import TicketPriorityLabel from '../../components/TicketPriorityLabel/TicketPriorityLabel.tsx';
 
 function getInitials(author: string) {
   return author
@@ -178,18 +175,14 @@ export default function RequestDetailsPage() {
                     <div className={styles.detailRow}>
                       <dt>Статус</dt>
                       <dd>
-                        <span className={styles.statusBadge} data-status={ticket.status}>
-                          {statusLabels[ticket.status]}
-                        </span>
+                        <TicketStatusBadge status={ticket.status} />
                       </dd>
                     </div>
 
                     <div className={styles.detailRow}>
                       <dt>Приоритет</dt>
                       <dd>
-                        <span className={styles.priorityLabel} data-priority={ticket.priority}>
-                          {priorityLabels[ticket.priority]}
-                        </span>
+                        <TicketPriorityLabel priority={ticket.priority} />
                       </dd>
                     </div>
 
