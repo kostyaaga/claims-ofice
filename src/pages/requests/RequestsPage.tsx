@@ -17,6 +17,7 @@ import TicketStatusBadge from '../../components/TicketStatusBadge/TicketStatusBa
 import styles from './RequestsPage.module.scss';
 import Loader from '../../components/Loader/Loader.tsx';
 import TicketPriorityLabel from '../../components/TicketPriorityLabel/TicketPriorityLabel.tsx';
+import Input from '../../components/Input/Input.tsx';
 
 const statusFilters: { id: TicketStatus | 'all'; label: string }[] = [
   { id: 'all', label: 'Все' },
@@ -146,11 +147,12 @@ export default function RequestsPage() {
           </div>
 
           <div className={styles.toolbar}>
-            <input
+            <Input
               type="search"
               aria-label="Поиск заявок"
               placeholder="Поиск по номеру или названию"
               value={search}
+              className={styles.searchInput}
               onChange={(event) => setSearch(event.target.value)}
             />
 

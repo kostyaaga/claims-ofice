@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Input from '../Input/Input.tsx';
 import styles from './PasswordInput.module.scss';
 
 type PasswordInputProps = {
@@ -20,7 +21,7 @@ export default function PasswordInput({
 
   return (
     <div className={styles.control}>
-      <input
+      <Input
         id={id}
         name="password"
         type={isPasswordVisible ? 'text' : 'password'}

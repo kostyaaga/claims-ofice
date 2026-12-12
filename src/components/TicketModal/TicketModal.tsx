@@ -14,6 +14,7 @@ import type { UserSummary } from '../../types/auth.ts';
 import { getUsers } from '../../api/authApi.ts';
 
 import Loader from '../Loader/Loader.tsx';
+import Input from '../Input/Input.tsx';
 
 import styles from './TicketModal.module.scss';
 
@@ -181,12 +182,13 @@ export default function TicketModal({
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.field}>
             <label htmlFor={`${id}-title`}>Название</label>
-            <input
+            <Input
               id={`${id}-title`}
               name="title"
               placeholder="Что случилось?"
               defaultValue={ticket?.title ?? ''}
               required
+              className={styles.titleInput}
             />
           </div>
 

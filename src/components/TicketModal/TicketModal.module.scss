@@ -21,7 +21,6 @@
     line-height: 19px;
   }
 
-  input,
   textarea,
   select {
     box-sizing: border-box;
@@ -48,12 +47,11 @@
     min-height: 76px;
     resize: vertical;
   }
+}
 
-  input::placeholder,
-  textarea::placeholder {
-    color: #625b73;
-    opacity: 1;
-  }
+.field .titleInput {
+  min-height: 38px;
+  padding: 8px 10px;
 }
 
 .message {

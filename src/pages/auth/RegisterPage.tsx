@@ -5,6 +5,7 @@ import type { LoginResponse } from '../../types/auth.ts';
 import { register } from '../../api/authApi.ts';
 
 import Button from '../../components/Button/Button.tsx';
+import Input from '../../components/Input/Input.tsx';
 import PasswordInput from '../../components/PasswordInput/PasswordInput.tsx';
 
 import styles from './AuthPage.module.scss';
@@ -50,7 +51,7 @@ export default function RegisterPage({ onLogin }: RegisterPageProps) {
           <form className={styles.form} onSubmit={handleRegister}>
             <div className={styles.field}>
               <label htmlFor="register-name">Имя</label>
-              <input
+              <Input
                 id="register-name"
                 name="name"
                 type="text"
@@ -62,7 +63,7 @@ export default function RegisterPage({ onLogin }: RegisterPageProps) {
 
             <div className={styles.field}>
               <label htmlFor="register-email">Электронная почта</label>
-              <input
+              <Input
                 id="register-email"
                 name="email"
                 type="email"

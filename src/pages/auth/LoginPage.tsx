@@ -6,6 +6,7 @@ import { login } from '../../api/authApi.ts';
 import type { LoginResponse } from '../../types/auth.ts';
 
 import Button from '../../components/Button/Button.tsx';
+import Input from '../../components/Input/Input.tsx';
 import PasswordInput from '../../components/PasswordInput/PasswordInput.tsx';
 
 import styles from './AuthPage.module.scss';
@@ -49,7 +50,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
           <form className={styles.form} onSubmit={handleLogin}>
             <div className={styles.field}>
               <label htmlFor="login-email">Электронная почта</label>
-              <input
+              <Input
                 id="login-email"
                 name="email"
                 type="email"
