@@ -85,7 +85,6 @@ export default function TicketModal({
     const description = formData.get('description');
     const categoryValue = formData.get('category');
     const priority = formData.get('priority');
-    const status = formData.get('status');
 
     const category = categories.find((option) => option === categoryValue);
 
@@ -93,8 +92,7 @@ export default function TicketModal({
       typeof title !== 'string' ||
       typeof description !== 'string' ||
       category === undefined ||
-      (priority !== 'low' && priority !== 'normal' && priority !== 'high') ||
-      (status !== 'new' && status !== 'progress' && status !== 'done')
+      (priority !== 'low' && priority !== 'normal' && priority !== 'high')
     ) {
       return;
     }
@@ -231,7 +229,7 @@ export default function TicketModal({
               <select
                 id={`${id}-priority`}
                 name="priority"
-                defaultValue={ticket?.priority ?? 'medium'}
+                defaultValue={ticket?.priority ?? 'normal'}
               >
                 <option value="low">Низкий</option>
                 <option value="normal">Средний</option>
