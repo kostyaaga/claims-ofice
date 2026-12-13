@@ -1,0 +1,55 @@
+.statusFilters {
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px;
+}
+
+.statusFilter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #625b73;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    background-color: #eee9ff;
+    color: #5633c5;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #5633c5;
+    outline-offset: 2px;
+  }
+}
+
+.count {
+  padding-inline: 5px;
+  border-radius: 5px;
+  background-color: #f5f5fa;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+@media (max-width: 640px) {
+  .statusFilters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0;
+  }
+
+  .statusFilter {
+    justify-content: space-between;
+    min-height: 42px;
+    border-color: #e5e1ed;
+    background-color: #fff;
+  }
+}

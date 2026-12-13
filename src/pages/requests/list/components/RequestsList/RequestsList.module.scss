@@ -1,0 +1,121 @@
+.mobileTickets {
+  display: none;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+
+  th,
+  td {
+    border-top: 1px solid #e5e1ed;
+    text-align: left;
+  }
+
+  th {
+    padding: 8px 14px;
+    background-color: #f5f5fa;
+    color: #625b73;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 17px;
+
+    &:first-child {
+      width: 45%;
+    }
+  }
+
+  td {
+    padding: 11px 14px;
+    vertical-align: middle;
+  }
+}
+
+.ticketTitle {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+a.ticketTitle {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: #5633c5;
+    text-decoration: underline;
+  }
+}
+
+.ticketMeta,
+.ticketDate {
+  color: #625b73;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.ticketMeta {
+  margin-top: 2px;
+}
+
+.ticketDate {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .tableWrapper {
+    display: none;
+  }
+
+  .mobileTickets {
+    display: grid;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ticketCard {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #e5e1ed;
+    border-radius: 10px;
+    background-color: #fff;
+  }
+
+  .cardHeading,
+  .cardFooter {
+    display: flex;
+    gap: 8px;
+  }
+
+  .cardHeading {
+    align-items: flex-start;
+    justify-content: space-between;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cardArrow {
+    flex-shrink: 0;
+    color: #5633c5;
+    font-size: 20px;
+    line-height: 20px;
+  }
+
+  .cardFooter {
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 6px;
+
+    .ticketDate {
+      margin-inline-start: auto;
+    }
+  }
+}

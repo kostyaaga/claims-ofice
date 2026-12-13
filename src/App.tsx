@@ -1,7 +1,7 @@
 import { Routes, Route, Outlet, Navigate } from 'react-router';
 import { useAuth } from './auth/useAuth.ts';
 
-import RequestsPage from './pages/requests/RequestsPage.tsx';
+import RequestsPage from './pages/requests/list/RequestsPage.tsx';
 import RequestDetailsPage from './pages/requests/RequestDetailsPage.tsx';
 import Header from './components/Header/Header.tsx';
 import LoginPage from './pages/auth/LoginPage.tsx';

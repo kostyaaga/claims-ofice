@@ -1,0 +1,68 @@
+.pageHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block: 28px 22px;
+}
+
+.description {
+  margin: 8px 0 0;
+  color: #625b73;
+}
+
+.listPanel {
+  margin-block-end: 24px;
+  border: 1px solid #e5e1ed;
+  border-radius: 14px;
+  background-color: #fff;
+}
+
+.listError {
+  margin: 12px 14px;
+  padding: 10px 12px;
+  border: 1px solid #f0ccd8;
+  border-radius: 8px;
+  background-color: #faebf0;
+  color: #a3284b;
+  overflow-wrap: anywhere;
+}
+
+.emptyState {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  min-height: 180px;
+  margin: 0 14px 14px;
+  padding: 24px 16px;
+  border: 1px dashed #ded4f8;
+  border-radius: 12px;
+  background-color: #faf8ff;
+  text-align: center;
+}
+
+.emptyTitle {
+  margin: 0;
+  color: #5633c5;
+}
+
+.emptyDescription {
+  max-width: 290px;
+  margin: 0;
+  color: #625b73;
+}
+
+@media (max-width: 640px) {
+  .pageHeading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-block: 22px 14px;
+  }
+
+  .listPanel {
+    border: 0;
+    background-color: transparent;
+  }
+}

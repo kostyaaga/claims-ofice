@@ -1,0 +1,56 @@
+.pagination,
+.paginationControls {
+  display: flex;
+  align-items: center;
+}
+
+.pagination {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-top: 1px solid #e5e1ed;
+  color: #625b73;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.paginationControls {
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.pageButton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #e5e1ed;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #211c32;
+  font-size: 16px;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #5633c5;
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pagination {
+    margin-top: 8px;
+    padding: 8px 0;
+  }
+
+  .pageButton {
+    width: 40px;
+    height: 40px;
+  }
+}
