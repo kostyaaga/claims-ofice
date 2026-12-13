@@ -12,6 +12,7 @@ import Modal from '../Modal/Modal';
 
 import type { UserSummary } from '../../types/auth.ts';
 import { getUsers } from '../../api/authApi.ts';
+import { useToast } from '../Toast/ToastContext.ts';
 
 import Loader from '../Loader/Loader.tsx';
 import Input from '../Input/Input.tsx';
@@ -45,6 +46,7 @@ export default function TicketModal({
   const [errorUsers, setErrorUsers] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const showToast = useToast();
 
   useEffect(() => {
     let cancelled = false;
@@ -121,6 +123,7 @@ export default function TicketModal({
     try {
       if (mode === 'create') {
         await onCreate(input);
+        showToast('success', 'Заявка создана.');
       } else if (mode === 'edit' && onUpdate) {
         const status = formData.get('status');
 
@@ -130,9 +133,14 @@ export default function TicketModal({
         }
 
         await onUpdate({ ...input, status });
+        showToast('success', 'Изменения сохранены.');
       }
     } catch (error) {
-      setError(error instanceof Error ? error.message : 'Не удалось создать заявку.');
+      const message =
+        mode === 'edit' ? 'Не удалось сохранить изменения.' : 'Не удалось создать заявку.';
+
+      setError(error instanceof Error ? error.message : message);
+      showToast('error', message);
     } finally {
       setIsSubmitting(false);
     }
@@ -146,8 +154,12 @@ export default function TicketModal({
 
     try {
       await onDelete();
+      showToast('success', 'Заявка удалена.');
     } catch (error) {
-      setError(error instanceof Error ? error.message : 'Не удалось удалить заявку.');
+      const message = 'Не удалось удалить заявку.';
+
+      setError(error instanceof Error ? error.message : message);
+      showToast('error', message);
     } finally {
       setIsSubmitting(false);
     }

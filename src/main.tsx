@@ -7,12 +7,15 @@ import App from './App.tsx';
 
 import './styles/global.scss';
 import '@fontsource-variable/inter';
+import ToastProvider from './components/Toast/ToastProvider.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <App />
+        <ToastProvider>
+          <App />
+        </ToastProvider>
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
