@@ -1,0 +1,173 @@
+.page {
+  padding-block: 28px;
+}
+
+.backLink {
+  color: #5633c5;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #5633c5;
+    outline-offset: 3px;
+  }
+}
+
+.details {
+  grid-area: details;
+}
+
+.panelTitle {
+  margin: 0 0 10px;
+}
+
+.headingText {
+  min-width: 0;
+}
+
+.ticketNumber {
+  margin: 0 0 7px;
+  color: #5633c5;
+  font-weight: 700;
+}
+
+.errorState {
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  min-height: 180px;
+  margin-top: 20px;
+  padding: 24px 16px;
+  border: 1px solid #e5dcfa;
+  border-radius: 14px;
+  background-color: #faf8ff;
+  text-align: center;
+
+  .errorTitle {
+    margin: 0;
+    color: #5633c5;
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .errorDescription {
+    max-width: 360px;
+    margin: 0;
+    color: #625b73;
+    overflow-wrap: anywhere;
+  }
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 2.08fr) minmax(0, 1fr);
+  grid-template-areas:
+    'description details'
+    'comments details';
+  align-items: start;
+  gap: 12px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 16px 17px;
+  border: 1px solid #e5e1ed;
+  border-radius: 14px;
+  background-color: #fff;
+}
+
+.description {
+  grid-area: description;
+}
+
+.descriptionText {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.comments {
+  grid-area: comments;
+}
+
+.commentCount {
+  color: #625b73;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.emptyComments {
+  color: #625b73;
+}
+
+.commentList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding-block: 9px;
+
+  & + & {
+    border-top: 1px solid #e5e1ed;
+  }
+}
+
+.avatar {
+  display: grid;
+  flex: 0 0 30px;
+  place-items: center;
+  height: 30px;
+  border-radius: 9px;
+  background-color: #eee9ff;
+  color: #5633c5;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.commentBody {
+  min-width: 0;
+}
+
+.commentMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  margin-bottom: 2px;
+  font-size: 13px;
+  line-height: 19px;
+
+  time {
+    color: #625b73;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-block: 24px;
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'description'
+      'details'
+      'comments';
+    gap: 10px;
+  }
+}

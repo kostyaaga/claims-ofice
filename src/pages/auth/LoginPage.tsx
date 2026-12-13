@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router';
 
 import { login } from '../../api/authApi.ts';
 import type { LoginResponse } from '../../types/auth.ts';
+import { usePageTitle } from '../../hook/usePageTitle.ts';
 
 import Button from '../../components/Button/Button.tsx';
 import Input from '../../components/Input/Input.tsx';
@@ -20,6 +21,8 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  usePageTitle('Вход');
 
   const handleLogin: SubmitEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();

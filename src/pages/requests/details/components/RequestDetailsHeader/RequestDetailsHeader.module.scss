@@ -1,0 +1,41 @@
+.pageHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block: 24px 22px;
+}
+
+.headingText {
+  min-width: 0;
+}
+
+.ticketNumber {
+  margin: 0 0 7px;
+  color: #5633c5;
+  font-weight: 700;
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .pageHeading {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    margin-block: 18px 16px;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

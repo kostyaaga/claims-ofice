@@ -3,6 +3,7 @@ import { type SubmitEventHandler, useState } from 'react';
 
 import type { LoginResponse } from '../../types/auth.ts';
 import { register } from '../../api/authApi.ts';
+import { usePageTitle } from '../../hook/usePageTitle.ts';
 
 import Button from '../../components/Button/Button.tsx';
 import Input from '../../components/Input/Input.tsx';
@@ -20,6 +21,8 @@ export default function RegisterPage({ onLogin }: RegisterPageProps) {
 
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  usePageTitle('Регистрация');
 
   const handleRegister: SubmitEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();

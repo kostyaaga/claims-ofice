@@ -7,6 +7,7 @@ import type {
   TicketStatus,
 } from '../../../types/ticket.ts';
 import { addTicket, getTickets } from '../../../api/ticketsApi.ts';
+import { usePageTitle } from '../../../hook/usePageTitle.ts';
 
 import Button from '../../../components/Button/Button.tsx';
 import TicketModal from '../../../components/TicketModal/TicketModal.tsx';
@@ -50,6 +51,8 @@ export default function RequestsPage() {
 
   const hasActiveFilters =
     selectedStatus !== 'all' || selectedPriority !== 'all' || debouncedSearch.length > 0;
+
+  usePageTitle('Заявки');
 
   useEffect(() => {
     let cancelled = false;

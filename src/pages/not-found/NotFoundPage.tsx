@@ -1,8 +1,10 @@
 import { Link } from 'react-router';
 import styles from './NotFoundPage.module.scss';
 import Typography from '../../components/Typography/Typography';
+import { usePageTitle } from '../../hook/usePageTitle.ts';
 
 export default function NotFoundPage() {
+  usePageTitle('Страница не найдена');
   return (
     <main className={`container ${styles.page}`}>
       <div className={styles.card}>
