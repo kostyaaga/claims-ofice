@@ -5,20 +5,9 @@
   gap: 16px;
   margin-block: 28px 22px;
 }
-
-.title {
-  margin: 0;
-  font-size: 37px;
-  font-weight: 700;
-  line-height: 41px;
-  letter-spacing: -0.047em;
-}
-
 .description {
   margin: 8px 0 0;
   color: #625b73;
-  font-size: 14px;
-  line-height: 20px;
 }
 
 .listPanel {
@@ -113,8 +102,6 @@
   border-radius: 8px;
   background-color: #faebf0;
   color: #a3284b;
-  font-size: 13px;
-  line-height: 19px;
   overflow-wrap: anywhere;
 }
 
@@ -130,21 +117,17 @@
   border-radius: 12px;
   background-color: #faf8ff;
   text-align: center;
+}
 
-  h2 {
-    margin: 0;
-    color: #5633c5;
-    font-size: 18px;
-    line-height: 24px;
-  }
+.emptyTitle {
+  margin: 0;
+  color: #5633c5;
+}
 
-  p {
-    max-width: 290px;
-    margin: 0;
-    color: #625b73;
-    font-size: 14px;
-    line-height: 20px;
-  }
+.emptyDescription {
+  max-width: 290px;
+  margin: 0;
+  color: #625b73;
 }
 
 .table {

@@ -15,17 +15,11 @@
 
 .title {
   margin: 0;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 36px;
-  letter-spacing: -0.035em;
 }
 
 .description {
   margin: 4px 0 20px;
   color: #625b73;
-  font-size: 14px;
-  line-height: 20px;
 }
 
 .form {
@@ -87,8 +81,6 @@
 .footer {
   margin: 18px 0 0;
   color: #625b73;
-  font-size: 14px;
-  line-height: 20px;
   text-align: center;
 }
 
@@ -114,8 +106,6 @@
   border-radius: 8px;
   background-color: #faebf0;
   color: #a3284b;
-  font-size: 13px;
-  line-height: 19px;
   overflow-wrap: anywhere;
 }
 
@@ -126,10 +116,5 @@
 
   .card {
     padding: 23px;
-  }
-
-  .title {
-    font-size: 27px;
-    line-height: 32px;
   }
 }

@@ -34,9 +34,7 @@
 .ticketNumber {
   margin: 0 0 7px;
   color: #5633c5;
-  font-size: 13px;
   font-weight: 700;
-  line-height: 19px;
 }
 
 .errorState {
@@ -51,29 +49,22 @@
   background-color: #faf8ff;
   text-align: center;
 
-  h1 {
+  .errorTitle {
     margin: 0;
     color: #5633c5;
     font-size: 20px;
     line-height: 26px;
   }
 
-  p {
+  .errorDescription {
     max-width: 360px;
     margin: 0;
     color: #625b73;
-    font-size: 14px;
-    line-height: 20px;
     overflow-wrap: anywhere;
   }
 }
 
 .title {
-  margin: 0;
-  font-size: 37px;
-  font-weight: 700;
-  line-height: 41px;
-  letter-spacing: -0.047em;
   overflow-wrap: anywhere;
 }
 
@@ -103,10 +94,6 @@
 
 .panelTitle {
   margin: 0 0 10px;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 23px;
-  letter-spacing: -0.018em;
 }
 
 .description {
@@ -117,8 +104,6 @@
 .commentText,
 .emptyComments {
   margin: 0;
-  font-size: 14px;
-  line-height: 20px;
   overflow-wrap: anywhere;
 }
 
@@ -281,6 +266,12 @@
   }
 }
 
+.commentError {
+  margin: 0;
+  color: #a3284b;
+  overflow-wrap: anywhere;
+}
+
 @keyframes comment-spinner {
   to {
     transform: rotate(360deg);
@@ -303,11 +294,6 @@
     flex-direction: column;
     gap: 12px;
     margin-block: 18px 16px;
-  }
-
-  .title {
-    font-size: 27px;
-    line-height: 30px;
   }
 
   .actions {

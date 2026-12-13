@@ -24,19 +24,16 @@
   letter-spacing: -0.07em;
 }
 
-.title {
+.card .title {
   margin: 14px 0 0;
   font-size: clamp(24px, 5vw, 30px);
-  font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.035em;
 }
 
-.description {
+.card .description {
   max-width: 290px;
   margin: 10px auto 0;
   color: #625b73;
-  font-size: 14px;
   line-height: 21px;
 }
 

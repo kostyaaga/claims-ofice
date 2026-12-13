@@ -18,6 +18,7 @@ import styles from './RequestsPage.module.scss';
 import Loader from '../../components/Loader/Loader.tsx';
 import TicketPriorityLabel from '../../components/TicketPriorityLabel/TicketPriorityLabel.tsx';
 import Input from '../../components/Input/Input.tsx';
+import Typography from '../../components/Typography/Typography.tsx';
 
 const statusFilters: { id: TicketStatus | 'all'; label: string }[] = [
   { id: 'all', label: 'Все' },
@@ -118,8 +119,13 @@ export default function RequestsPage() {
       <main className="container">
         <div className={styles.pageHeading}>
           <div>
-            <h1 className={styles.title}>Заявки</h1>
-            <p className={styles.description}>Обращения сотрудников в службу поддержки</p>
+            <Typography as="h1" variant="pageTitle">
+              Заявки
+            </Typography>
+
+            <Typography as="p" variant="body" className={styles.description}>
+              Обращения сотрудников в службу поддержки
+            </Typography>
           </div>
 
           <Button onClick={() => setIsCreateOpen(true)}>+ Новая заявка</Button>
@@ -183,17 +189,20 @@ export default function RequestsPage() {
           {isLoading ? (
             <Loader label="Загружаем заявки" />
           ) : error ? (
-            <p className={styles.listError} role="alert">
+            <Typography as="p" variant="small" className={styles.listError} role="alert">
               {error}
-            </p>
+            </Typography>
           ) : tickets.length === 0 ? (
             <div className={styles.emptyState} role="status">
-              <h2>{hasActiveFilters ? 'Ничего не найдено' : 'Заявок пока нет'}</h2>
-              <p>
+              <Typography as="h2" variant="stateTitle" className={styles.emptyTitle}>
+                {hasActiveFilters ? 'Ничего не найдено' : 'Заявок пока нет'}
+              </Typography>
+
+              <Typography as="p" variant="body" className={styles.emptyDescription}>
                 {hasActiveFilters
                   ? 'Попробуйте изменить поисковый запрос или выбрать другие фильтры.'
                   : 'Нажмите «Новая заявка», чтобы создать первую.'}
-              </p>
+              </Typography>
             </div>
           ) : (
             <>

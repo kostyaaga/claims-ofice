@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
 import type { ReactNode } from 'react';
 import styles from './Modal.module.scss';
+import Typography from '../Typography/Typography.tsx';
 
 type ModalProps = {
   title: string;
@@ -39,9 +40,9 @@ export default function Modal({ title, children, onClose }: ModalProps) {
         onClose?.();
       }}
     >
-      <h2 id={titleId} className={styles.title}>
+      <Typography as="h2" variant="sectionTitle" id={titleId} className={styles.title}>
         {title}
-      </h2>
+      </Typography>
       {children}
     </dialog>
   );

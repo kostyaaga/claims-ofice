@@ -9,6 +9,7 @@ import Input from '../../components/Input/Input.tsx';
 import PasswordInput from '../../components/PasswordInput/PasswordInput.tsx';
 
 import styles from './AuthPage.module.scss';
+import Typography from '../../components/Typography/Typography.tsx';
 
 type RegisterPageProps = {
   onLogin: (result: LoginResponse) => void;
@@ -45,8 +46,13 @@ export default function RegisterPage({ onLogin }: RegisterPageProps) {
     <>
       <main className={`container ${styles.page}`}>
         <div className={styles.card}>
-          <h1 className={styles.title}>Регистрация</h1>
-          <p className={styles.description}>Создайте аккаунт для работы с заявками.</p>
+          <Typography as="h1" variant="title" className={styles.title}>
+            Регистрация
+          </Typography>
+
+          <Typography as="p" variant="body" className={styles.description}>
+            Создайте аккаунт для работы с заявками.
+          </Typography>
 
           <form className={styles.form} onSubmit={handleRegister}>
             <div className={styles.field}>

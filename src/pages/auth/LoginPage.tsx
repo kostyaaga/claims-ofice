@@ -10,6 +10,7 @@ import Input from '../../components/Input/Input.tsx';
 import PasswordInput from '../../components/PasswordInput/PasswordInput.tsx';
 
 import styles from './AuthPage.module.scss';
+import Typography from '../../components/Typography/Typography.tsx';
 
 type LoginPageProps = {
   onLogin: (result: LoginResponse) => void;
@@ -44,8 +45,12 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
     <>
       <main className={`container ${styles.page}`}>
         <div className={styles.card}>
-          <h1 className={styles.title}>Вход</h1>
-          <p className={styles.description}>Войдите, чтобы работать с заявками.</p>
+          <Typography as="h1" variant="title" className={styles.title}>
+            Вход
+          </Typography>
+          <Typography as="p" variant="body" className={styles.description}>
+            Войдите, чтобы работать с заявками.
+          </Typography>
 
           <form className={styles.form} onSubmit={handleLogin}>
             <div className={styles.field}>
@@ -70,17 +75,17 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
             </Button>
           </form>
           {error && (
-            <p className={styles.error} role="alert">
+            <Typography as="p" variant="small" className={styles.error} role="alert">
               {error}
-            </p>
+            </Typography>
           )}
 
-          <p className={styles.footer}>
+          <Typography as="p" variant="small" className={styles.footer} role="alert">
             Нет аккаунта?{' '}
             <Link className={styles.link} to="/register">
               Зарегистрироваться
             </Link>
-          </p>
+          </Typography>
         </div>
       </main>
     </>

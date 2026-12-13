@@ -17,6 +17,7 @@ import Loader from '../Loader/Loader.tsx';
 import Input from '../Input/Input.tsx';
 
 import styles from './TicketModal.module.scss';
+import Typography from '../Typography/Typography.tsx';
 
 type TicketModalProps = {
   onClose: () => void;
@@ -155,7 +156,9 @@ export default function TicketModal({
   if (mode === 'delete') {
     return (
       <Modal title="Удалить заявку?" onClose={onClose}>
-        <p className={styles.message}>Заявка #{ticket.id} и её комментарии будут удалены.</p>
+        <Typography as="p" variant="body" className={styles.message}>
+          Заявка #{ticket.id} и её комментарии будут удалены.
+        </Typography>
 
         <div className={styles.actions}>
           <Button variant="secondary" onClick={onClose}>
@@ -267,15 +270,15 @@ export default function TicketModal({
           </div>
 
           {error && (
-            <p className={styles.submitError} role="alert">
+            <Typography as="p" variant="small" className={styles.submitError} role="alert">
               {error}
-            </p>
+            </Typography>
           )}
 
           {errorUsers && (
-            <p className={styles.submitError} role="alert">
+            <Typography as="p" variant="small" className={styles.submitError} role="alert">
               {errorUsers}
-            </p>
+            </Typography>
           )}
 
           <div className={styles.actions}>

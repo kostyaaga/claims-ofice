@@ -8,6 +8,7 @@ import LoginPage from './pages/auth/LoginPage.tsx';
 import RegisterPage from './pages/auth/RegisterPage.tsx';
 import NotFoundPage from './pages/not-found/NotFoundPage.tsx';
 import Loader from './components/Loader/Loader.tsx';
+import Typography from './components/Typography/Typography.tsx';
 
 function App() {
   const { user, login, logout, isRestoringSession, restoreError } = useAuth();
@@ -23,7 +24,9 @@ function App() {
         </main>
       ) : restoreError ? (
         <main className="container">
-          <p role="alert">{restoreError}</p>
+          <Typography as="p" variant="body" role="alert">
+            {restoreError}
+          </Typography>
         </main>
       ) : (
         <Routes>

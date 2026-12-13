@@ -17,6 +17,7 @@ import TicketStatusBadge from '../../components/TicketStatusBadge/TicketStatusBa
 
 import styles from './RequestDetailsPage.module.scss';
 import TicketPriorityLabel from '../../components/TicketPriorityLabel/TicketPriorityLabel.tsx';
+import Typography from '../../components/Typography/Typography.tsx';
 
 function getInitials(author: string) {
   return author
@@ -139,15 +140,25 @@ export default function RequestDetailsPage() {
 
           {error || !ticket ? (
             <section className={styles.errorState} role={error ? 'alert' : 'status'}>
-              <h1>{error ? 'Заявка недоступна' : 'Заявка не найдена'}</h1>
-              <p>{error ?? 'Проверьте номер заявки или вернитесь к списку.'}</p>
+              <Typography as="h1" variant="stateTitle" className={styles.errorTitle}>
+                {error ? 'Заявка недоступна' : 'Заявка не найдена'}
+              </Typography>
+
+              <Typography as="p" variant="body" className={styles.errorDescription}>
+                {error ?? 'Проверьте номер заявки или вернитесь к списку.'}
+              </Typography>
             </section>
           ) : (
             <>
               <div className={styles.pageHeading}>
                 <div className={styles.headingText}>
-                  <p className={styles.ticketNumber}>Заявка #{ticket.id}</p>
-                  <h1 className={styles.title}>{ticket.title}</h1>
+                  <Typography as="p" variant="small" className={styles.ticketNumber}>
+                    Заявка #{ticket.id}
+                  </Typography>
+
+                  <Typography as="h1" variant="pageTitle" className={styles.title}>
+                    {ticket.title}
+                  </Typography>
                 </div>
 
                 <div className={styles.actions}>
@@ -162,14 +173,18 @@ export default function RequestDetailsPage() {
 
               <div className={styles.content}>
                 <section className={`${styles.panel} ${styles.description}`}>
-                  <h2 className={styles.panelTitle}>Описание</h2>
-                  <p className={styles.descriptionText}>
+                  <Typography as="h2" variant="sectionTitle" className={styles.panelTitle}>
+                    Описание
+                  </Typography>
+                  <Typography as="p" variant="body" className={styles.descriptionText}>
                     {ticket.description || 'Описание не добавлено'}
-                  </p>
+                  </Typography>
                 </section>
 
                 <section className={`${styles.panel} ${styles.details}`}>
-                  <h2 className={styles.panelTitle}>Сведения о заявке</h2>
+                  <Typography as="h2" variant="sectionTitle" className={styles.panelTitle}>
+                    Сведения о заявке
+                  </Typography>
 
                   <dl className={styles.detailsList}>
                     <div className={styles.detailRow}>
@@ -206,10 +221,10 @@ export default function RequestDetailsPage() {
                 </section>
 
                 <section className={`${styles.panel} ${styles.comments}`}>
-                  <h2 className={styles.panelTitle}>
+                  <Typography as="h2" variant="sectionTitle" className={styles.panelTitle}>
                     Комментарии{' '}
                     <span className={styles.commentCount}>{ticket.comments.length}</span>
-                  </h2>
+                  </Typography>
 
                   {ticket.comments.length > 0 ? (
                     <ul className={styles.commentList}>
@@ -224,13 +239,17 @@ export default function RequestDetailsPage() {
                               <strong>{comment.author}</strong>
                               <time dateTime={comment.time}>{formatCommentTime(comment.time)}</time>
                             </div>
-                            <p className={styles.commentText}>{comment.text}</p>
+                            <Typography as="p" variant="body" className={styles.commentText}>
+                              {comment.text}
+                            </Typography>
                           </div>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className={styles.emptyComments}>Комментариев пока нет</p>
+                    <Typography as="p" variant="body" className={styles.emptyComments}>
+                      Комментариев пока нет
+                    </Typography>
                   )}
 
                   <form className={styles.commentForm} onSubmit={handleAddComment}>
@@ -246,7 +265,16 @@ export default function RequestDetailsPage() {
                     <Button type="submit" disabled={isSendingComment}>
                       {isSendingComment ? 'Отправляем…' : 'Отправить'}
                     </Button>
-                    {commentError && <p role="alert">{commentError}</p>}
+                    {commentError && (
+                      <Typography
+                        as="p"
+                        variant="small"
+                        className={styles.commentError}
+                        role="alert"
+                      >
+                        {commentError}
+                      </Typography>
+                    )}
                   </form>
                 </section>
               </div>
