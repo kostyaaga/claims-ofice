@@ -13,6 +13,11 @@ export async function getCurrentUser(): Promise<User | null> {
   if (response.status === 401) {
     return null;
   }
+
+  if (!response.ok) {
+    throw new Error('Не удалось получить профиль пользователя.');
+  }
+
   return response.json();
 }
 
@@ -27,6 +32,10 @@ export async function login(credentials: LoginCredentials): Promise<LoginRespons
 
   if (response.status === 401) {
     throw new Error('Неверная почта или пароль');
+  }
+
+  if (response.status >= 500) {
+    throw new Error('Сервис временно недоступен. Попробуйте позже.');
   }
 
   if (!response.ok) {

@@ -21,7 +21,6 @@ const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
 const timeFormatter = new Intl.DateTimeFormat('ru-RU', {
   hour: '2-digit',
   minute: '2-digit',
-  timeZone: 'Asia/Tomsk',
 });
 
 export function formatTicketDate(value: string) {

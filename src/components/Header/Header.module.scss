@@ -109,7 +109,20 @@
   }
 }
 
+.userActions {
+  min-inline-size: 0;
+
+  > button {
+    flex-shrink: 0;
+  }
+}
+
 .userName {
+  min-inline-size: 0;
+  max-inline-size: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-weight: 600;
 }
 

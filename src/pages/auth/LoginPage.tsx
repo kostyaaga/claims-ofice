@@ -36,8 +36,8 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         const result = await login({ email, password });
         onLogin(result);
         navigate('/requests', { replace: true });
-      } catch {
-        setError('Неправильная почта или пароль');
+      } catch (error) {
+        setError(error instanceof Error ? error.message : 'Не удалось войти. Попробуйте ещё раз.');
       } finally {
         setIsSubmitting(false);
       }

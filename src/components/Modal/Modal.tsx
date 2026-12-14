@@ -15,17 +15,16 @@ export default function Modal({ title, children, onClose }: ModalProps) {
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    const opener = useId;
-
     if (!dialog) return;
 
+    const opener = document.activeElement;
     dialog.showModal();
 
     return () => {
       dialog.close();
 
-      if (opener instanceof HTMLElement) {
-        opener.focus();
+      if (opener instanceof HTMLElement && opener.isConnected) {
+        opener.focus({ preventScroll: true });
       }
     };
   }, []);
